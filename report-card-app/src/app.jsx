@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { supabase } from './utils/supabase'
-import Login from './components/Login'
-import Dashboard from './components/Dashboard'
+import Login from './components/login'
+import Dashboard from './components/dashboard'
 
 export default function App() {
   const [user, setUser] = useState(null)
