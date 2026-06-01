@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../utils/supabase'
-import Spreadsheet from './Spreadsheet'
+import Spreadsheet from './spreadsheet'
 
 export default function Dashboard({ user }) {
   const [classes, setClasses] = useState([])
