@@ -91,7 +91,7 @@ export default function Dashboard({ user }) {
   return (
     <div style={{ minHeight: '100vh', background: '#f5f5f5' }}>
       <div style={{ background: 'white', padding: '1rem', borderBottom: '1px solid #ddd', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h1>Report Card Autopilot</h1>
+        <h1>Report Card Autopilot 🚀</h1>
         <button
           onClick={() => supabase.auth.signOut()}
           style={{ padding: '0.5rem 1rem', background: '#f5f5f5', border: '1px solid #ddd', borderRadius: '4px', cursor: 'pointer' }}
