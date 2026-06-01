@@ -248,7 +248,11 @@ export default function Spreadsheet({ classId, user }) {
   }
 
   const namedStudents = () => students.filter(s => s.name && s.name.trim())
-
+ const classCumulativeAverage = () => {
+    const avgs = students.map(s => calculateAverage(s.id)).filter(n => n !== null)
+    if (avgs.length === 0) return null
+    return avgs.reduce((x, y) => x + y, 0) / avgs.length
+  }
   const copyOne = async (studentId) => {
     const text = comments[studentId]
     if (!text) return
@@ -440,7 +444,7 @@ export default function Spreadsheet({ classId, user }) {
                     {numberToDisplay(calculateClassAverage(a.id), classSettings.grading_system)}
                   </td>
                 ))}
-                <td style={{ padding: '8px', minWidth: '90px', borderRight: `1px solid ${BORDER}` }}></td>
+               <td style={{ padding: '8px', minWidth: '90px', textAlign: 'center', borderRight: `1px solid ${BORDER}` }}>{numberToDisplay(classCumulativeAverage(), classSettings.grading_system)}</td>
                 <td style={{ padding: '8px', minWidth: '240px' }}></td>
               </tr>
             </tbody>
