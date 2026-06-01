@@ -1,6 +1,15 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../utils/supabase'
 
+const TEAL = '#1A8385'
+const TEAL_DARK = '#0E5F61'
+const TEAL_TINT = '#EAF5F4'
+const COMMENT_INK = '#2E5654'
+const SAND = '#F7F4EF'
+const BORDER = '#E6E0D7'
+const INK = '#2C2A27'
+const MUTED = '#8A847B'
+
 export default function Spreadsheet({ classId, user }) {
   const [students, setStudents] = useState([])
   const [assignments, setAssignments] = useState([])
@@ -303,11 +312,11 @@ export default function Spreadsheet({ classId, user }) {
       return `<tr><td>${esc(s.name)}</td>${markCells}<td>${avg}</td><td class="comment">${esc(comments[s.id] || '')}</td></tr>`
     }).join('')
     const html = `<!DOCTYPE html><html><head><title>Report Card Autopilot</title><style>
-      body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; padding: 24px; color: #222; }
-      h1 { font-size: 18px; margin-bottom: 16px; }
+      body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; padding: 24px; color: #2C2A27; }
+      h1 { font-size: 18px; margin-bottom: 16px; color: #1A8385; }
       table { width: 100%; border-collapse: collapse; font-size: 12px; }
       th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; vertical-align: top; }
-      th { background: #f0f0f0; }
+      th { background: #1A8385; color: #fff; }
       td.comment { width: 45%; }
       @media print { body { padding: 0; } }
     </style></head><body><h1>Report Card Autopilot</h1>
@@ -320,7 +329,7 @@ export default function Spreadsheet({ classId, user }) {
     setTimeout(() => { w.print() }, 300)
   }
 
-  const exportItemStyle = { display: 'block', width: '100%', textAlign: 'left', padding: '10px 14px', background: 'white', border: 'none', borderBottom: '1px solid #f0f0f0', cursor: 'pointer', fontSize: '13px', color: '#333', whiteSpace: 'nowrap' }
+  const exportItemStyle = { display: 'block', width: '100%', textAlign: 'left', padding: '10px 14px', background: 'white', border: 'none', borderBottom: `1px solid ${BORDER}`, cursor: 'pointer', fontSize: '13px', color: INK, whiteSpace: 'nowrap', fontFamily: 'inherit' }
 
   const systemLabel = classSettings.grading_system === 'letter' ? 'letters (A+ to F)'
     : classSettings.grading_system === 'level' ? 'levels (4+ to 1, or R)'
@@ -328,61 +337,72 @@ export default function Spreadsheet({ classId, user }) {
   const markPlaceholder = classSettings.grading_system === 'letter' ? 'A–F'
     : classSettings.grading_system === 'level' ? '1–4' : '0–100'
 
-  if (loading) return <div style={{ padding: '2rem', textAlign: 'center' }}>Loading...</div>
+  const thStyle = { padding: '10px', fontWeight: 600, fontSize: '11px', background: TEAL, color: 'white', borderRight: '1px solid rgba(255,255,255,0.25)' }
+
+  if (loading) return <div style={{ padding: '2rem', textAlign: 'center', color: MUTED }}>Loading...</div>
 
   return (
     <div style={{ padding: '1rem' }}>
+      <style>{`
+        .rca-cell { border: 1px solid ${BORDER}; border-radius: 4px; font-family: inherit; color: ${INK}; background: #fff; }
+        .rca-cell:focus { border-color: ${TEAL}; outline: none; box-shadow: 0 0 0 3px rgba(26,131,133,0.15); }
+        .rca-primary:hover { filter: brightness(0.95); }
+        .rca-secondary:hover { background: ${SAND}; }
+        .rca-exportitem:hover { background: ${SAND}; }
+        .rca-copy:hover { background: ${TEAL_TINT}; }
+      `}</style>
+
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', gap: '12px', flexWrap: 'wrap' }}>
-        <div style={{ fontSize: '12px', color: '#666' }}>
-          Enter marks as {systemLabel}. You can also type <strong>I</strong> (Incomplete) or <strong>R</strong> (Remedial). Click an assignment header to edit it.
+        <div style={{ fontSize: '12px', color: MUTED }}>
+          Enter marks as {systemLabel}. You can also type <strong style={{ color: INK }}>I</strong> (Incomplete) or <strong style={{ color: INK }}>R</strong> (Remedial). Click an assignment header to edit it.
         </div>
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
           <div style={{ position: 'relative' }}>
-            <button onClick={() => setShowExportMenu(v => !v)}
-              style={{ padding: '0.5rem 1rem', background: 'white', color: '#333', border: '1px solid #ccc', borderRadius: '4px', cursor: 'pointer', fontWeight: 500, whiteSpace: 'nowrap' }}>
+            <button className="rca-secondary" onClick={() => setShowExportMenu(v => !v)}
+              style={{ padding: '0.5rem 1rem', background: 'white', color: INK, border: `1px solid ${BORDER}`, borderRadius: '8px', cursor: 'pointer', fontWeight: 500, whiteSpace: 'nowrap', fontFamily: 'inherit' }}>
               Export ▾
             </button>
             {showExportMenu && (
-              <div style={{ position: 'absolute', right: 0, top: 'calc(100% + 4px)', background: 'white', border: '1px solid #ddd', borderRadius: '6px', boxShadow: '0 4px 16px rgba(0,0,0,0.12)', zIndex: 50, minWidth: '210px', overflow: 'hidden' }}>
-                <button style={exportItemStyle} onClick={copyComments}>Copy comments</button>
-                <button style={exportItemStyle} onClick={downloadCSV}>Download as CSV (Excel)</button>
-                <button style={{ ...exportItemStyle, borderBottom: 'none' }} onClick={printSheet}>Print / Save as PDF</button>
+              <div style={{ position: 'absolute', right: 0, top: 'calc(100% + 4px)', background: 'white', border: `1px solid ${BORDER}`, borderRadius: '8px', boxShadow: '0 4px 16px rgba(44,42,39,0.12)', zIndex: 50, minWidth: '210px', overflow: 'hidden' }}>
+                <button className="rca-exportitem" style={exportItemStyle} onClick={copyComments}>Copy comments</button>
+                <button className="rca-exportitem" style={exportItemStyle} onClick={downloadCSV}>Download as CSV (Excel)</button>
+                <button className="rca-exportitem" style={{ ...exportItemStyle, borderBottom: 'none' }} onClick={printSheet}>Print / Save as PDF</button>
               </div>
             )}
           </div>
           {assignments.length < 10 && (
-            <button onClick={() => { setEditingAssignmentIndex(assignments.length); openAssignmentModal(assignments.length) }}
-              style={{ padding: '0.5rem 1rem', background: '#4a90e2', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 500, whiteSpace: 'nowrap' }}>
+            <button className="rca-primary" onClick={() => { setEditingAssignmentIndex(assignments.length); openAssignmentModal(assignments.length) }}
+              style={{ padding: '0.5rem 1rem', background: TEAL, color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, whiteSpace: 'nowrap', fontFamily: 'inherit' }}>
               + Add Assignment
             </button>
           )}
         </div>
       </div>
-      <div style={{ background: 'white', borderRadius: '8px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
+      <div style={{ background: 'white', borderRadius: '12px', overflow: 'hidden', border: `1px solid ${BORDER}` }}>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px' }}>
             <thead>
-              <tr style={{ background: '#f0f0f0', borderBottom: '1px solid #ddd' }}>
-                <th style={{ padding: '10px', textAlign: 'left', minWidth: '150px', fontWeight: 500 }}>Student</th>
+              <tr>
+                <th style={{ ...thStyle, textAlign: 'left', minWidth: '150px' }}>Student</th>
                 {assignments.map((a, idx) => (
                   <th key={a.id} onClick={() => openAssignmentModal(idx)} title="Click to edit"
-                    style={{ padding: '10px', textAlign: 'center', minWidth: '110px', fontWeight: 500, cursor: 'pointer', background: '#f0f0f0', borderRight: '1px solid #ddd' }}>
-                    <div style={{ fontSize: '11px', fontWeight: 500 }}>{a.title}</div>
-                    <div style={{ fontSize: '9px', color: '#666', fontWeight: 'normal' }}>(click to edit)</div>
+                    style={{ ...thStyle, textAlign: 'center', minWidth: '110px', cursor: 'pointer' }}>
+                    <div style={{ fontSize: '11px', fontWeight: 600 }}>{a.title}</div>
+                    <div style={{ fontSize: '9px', color: '#BFE3E2', fontWeight: 'normal' }}>(click to edit)</div>
                   </th>
                 ))}
-                <th style={{ padding: '10px', textAlign: 'center', minWidth: '90px', fontWeight: 500, background: '#f0f0f0', borderRight: '1px solid #ddd' }}>Cumulative Avg</th>
-                <th style={{ padding: '10px', textAlign: 'left', minWidth: '240px', fontWeight: 500, background: '#f0f0f0' }}>Report Card Comment</th>
+                <th style={{ ...thStyle, textAlign: 'center', minWidth: '90px' }}>Cumulative Avg</th>
+                <th style={{ ...thStyle, textAlign: 'left', minWidth: '240px', borderRight: 'none' }}>Report Card Comment</th>
               </tr>
             </thead>
             <tbody>
               {students.map((student, idx) => (
-                <tr key={idx} style={{ borderBottom: '1px solid #ddd' }}>
+                <tr key={idx} style={{ borderBottom: `1px solid ${BORDER}` }}>
                   <td style={{ padding: '8px', minWidth: '150px' }}>
-                    <input type="text" value={student.name} onChange={(e) => handleNameChange(idx, e.target.value)} onBlur={() => handleNameBlur(idx)} placeholder={`Student ${idx + 1}`}
-                      style={{ width: '100%', padding: '6px', border: '1px solid #ddd', borderRadius: '4px', fontSize: '12px' }} />
+                    <input className="rca-cell" type="text" value={student.name} onChange={(e) => handleNameChange(idx, e.target.value)} onBlur={() => handleNameBlur(idx)} placeholder={`Student ${idx + 1}`}
+                      style={{ width: '100%', padding: '6px', fontSize: '12px' }} />
                     <select value={student.pronouns || 'auto'} onChange={(e) => updatePronoun(idx, e.target.value)}
-                      style={{ marginTop: '4px', width: '100%', fontSize: '10px', padding: '2px', border: '1px solid #eee', borderRadius: '3px', color: '#666' }}>
+                      style={{ marginTop: '4px', width: '100%', fontSize: '10px', padding: '2px', border: `1px solid ${BORDER}`, borderRadius: '3px', color: MUTED, fontFamily: 'inherit', background: '#fff' }}>
                       <option value="auto">Pronouns: auto</option>
                       <option value="she">she/her</option>
                       <option value="he">he/him</option>
@@ -390,22 +410,22 @@ export default function Spreadsheet({ classId, user }) {
                     </select>
                   </td>
                   {assignments.map(a => (
-                    <td key={`${student.id}-${a.id}`} style={{ padding: '4px', minWidth: '110px', textAlign: 'center', borderRight: '1px solid #ddd' }}>
-                      <input type="text" value={marks[`${student.id}-${a.id}`] || ''} onChange={(e) => updateMark(student.id, a.id, e.target.value)} placeholder={markPlaceholder}
-                        style={{ width: '64px', padding: '6px', border: '1px solid #ddd', borderRadius: '4px', textAlign: 'center', fontSize: '12px', textTransform: 'uppercase' }} />
+                    <td key={`${student.id}-${a.id}`} style={{ padding: '4px', minWidth: '110px', textAlign: 'center', borderRight: `1px solid ${BORDER}` }}>
+                      <input className="rca-cell" type="text" value={marks[`${student.id}-${a.id}`] || ''} onChange={(e) => updateMark(student.id, a.id, e.target.value)} placeholder={markPlaceholder}
+                        style={{ width: '64px', padding: '6px', textAlign: 'center', fontSize: '12px', textTransform: 'uppercase' }} />
                     </td>
                   ))}
-                  <td style={{ padding: '8px', minWidth: '90px', textAlign: 'center', background: '#f9f9f9', borderRight: '1px solid #ddd', fontWeight: 500 }}>
+                  <td style={{ padding: '8px', minWidth: '90px', textAlign: 'center', background: SAND, borderRight: `1px solid ${BORDER}`, fontWeight: 600, color: INK }}>
                     {numberToDisplay(calculateAverage(student.id), classSettings.grading_system)}
                   </td>
-                  <td style={{ padding: '8px', minWidth: '240px', fontSize: '11px', lineHeight: '1.4', background: '#fffbf0' }}>
+                  <td style={{ padding: '8px', minWidth: '240px', fontSize: '11px', lineHeight: '1.5', background: TEAL_TINT, color: COMMENT_INK }}>
                     {generatingComments[student.id] ? (
-                      <span style={{ color: '#999', fontStyle: 'italic' }}>Generating...</span>
+                      <span style={{ color: MUTED, fontStyle: 'italic' }}>Generating...</span>
                     ) : comments[student.id] ? (
                       <div>
                         <div>{comments[student.id]}</div>
-                        <button onClick={() => copyOne(student.id)}
-                          style={{ marginTop: '6px', fontSize: '10px', padding: '2px 8px', background: '#f0f0f0', border: '1px solid #ddd', borderRadius: '3px', cursor: 'pointer', color: '#555' }}>
+                        <button className="rca-copy" onClick={() => copyOne(student.id)}
+                          style={{ marginTop: '6px', fontSize: '10px', padding: '3px 10px', background: 'white', border: `1px solid ${BORDER}`, borderRadius: '4px', cursor: 'pointer', color: TEAL, fontWeight: 600, fontFamily: 'inherit' }}>
                           {copiedId === student.id ? 'Copied!' : 'Copy'}
                         </button>
                       </div>
@@ -413,14 +433,14 @@ export default function Spreadsheet({ classId, user }) {
                   </td>
                 </tr>
               ))}
-              <tr style={{ background: '#f5f5f5', fontWeight: 500, fontSize: '11px', borderTop: '2px solid #ddd' }}>
-                <td style={{ padding: '8px', minWidth: '150px', fontWeight: 500 }}>Class Avg</td>
+              <tr style={{ background: SAND, fontWeight: 600, fontSize: '11px', borderTop: `2px solid ${BORDER}`, color: INK }}>
+                <td style={{ padding: '8px', minWidth: '150px' }}>Class Avg</td>
                 {assignments.map(a => (
-                  <td key={`avg-${a.id}`} style={{ padding: '8px', minWidth: '110px', textAlign: 'center', borderRight: '1px solid #ddd' }}>
+                  <td key={`avg-${a.id}`} style={{ padding: '8px', minWidth: '110px', textAlign: 'center', borderRight: `1px solid ${BORDER}` }}>
                     {numberToDisplay(calculateClassAverage(a.id), classSettings.grading_system)}
                   </td>
                 ))}
-                <td style={{ padding: '8px', minWidth: '90px', borderRight: '1px solid #ddd' }}></td>
+                <td style={{ padding: '8px', minWidth: '90px', borderRight: `1px solid ${BORDER}` }}></td>
                 <td style={{ padding: '8px', minWidth: '240px' }}></td>
               </tr>
             </tbody>
@@ -429,22 +449,22 @@ export default function Spreadsheet({ classId, user }) {
       </div>
 
       {showAssignmentModal && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-          <div style={{ background: 'white', padding: '2rem', borderRadius: '8px', maxWidth: '500px', width: '90%', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 10px 40px rgba(0,0,0,0.15)' }}>
-            <h2 style={{ marginBottom: '1.5rem', fontSize: '18px' }}>{editingAssignmentIndex < assignments.length ? 'Edit Assignment' : 'Add Assignment'}</h2>
+        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(44,42,39,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
+          <div style={{ background: 'white', padding: '2rem', borderRadius: '12px', maxWidth: '500px', width: '90%', maxHeight: '90vh', overflowY: 'auto', border: `1px solid ${BORDER}`, boxShadow: '0 10px 40px rgba(44,42,39,0.18)' }}>
+            <h2 style={{ marginBottom: '1.5rem', fontSize: '18px', fontFamily: "'Poppins', sans-serif", fontWeight: 600, color: INK }}>{editingAssignmentIndex < assignments.length ? 'Edit Assignment' : 'Add Assignment'}</h2>
             <div style={{ marginBottom: '1.5rem' }}>
-              <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500, fontSize: '13px' }}>Assignment Title</label>
-              <input type="text" value={assignmentTitle} onChange={(e) => setAssignmentTitle(e.target.value)} placeholder="e.g., Math Quiz, Essay, Project"
-                style={{ width: '100%', padding: '0.75rem', border: '1px solid #ddd', borderRadius: '4px', fontSize: '13px', fontFamily: 'inherit' }} />
+              <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 600, fontSize: '13px', color: INK }}>Assignment Title</label>
+              <input className="rca-cell" type="text" value={assignmentTitle} onChange={(e) => setAssignmentTitle(e.target.value)} placeholder="e.g., Math Quiz, Essay, Project"
+                style={{ width: '100%', padding: '0.75rem', fontSize: '13px' }} />
             </div>
             <div style={{ marginBottom: '1.5rem' }}>
-              <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500, fontSize: '13px' }}>Describe the assignment (what students did)</label>
-              <textarea value={assignmentDescription} onChange={(e) => setAssignmentDescription(e.target.value)} placeholder="E.g., Students completed a 20-question quiz on fractions, converting decimals to percentages, and money word problems."
-                style={{ width: '100%', padding: '0.75rem', border: '1px solid #ddd', borderRadius: '4px', fontSize: '13px', fontFamily: 'inherit', minHeight: '100px', resize: 'vertical' }} />
+              <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 600, fontSize: '13px', color: INK }}>Describe the assignment (what students did)</label>
+              <textarea className="rca-cell" value={assignmentDescription} onChange={(e) => setAssignmentDescription(e.target.value)} placeholder="E.g., Students completed a 20-question quiz on fractions, converting decimals to percentages, and money word problems."
+                style={{ width: '100%', padding: '0.75rem', fontSize: '13px', minHeight: '100px', resize: 'vertical' }} />
             </div>
             <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
-              <button onClick={() => setShowAssignmentModal(false)} style={{ padding: '0.75rem 1.5rem', background: '#f5f5f5', border: '1px solid #ddd', borderRadius: '4px', cursor: 'pointer', fontSize: '13px' }}>Cancel</button>
-              <button onClick={saveAssignment} style={{ padding: '0.75rem 1.5rem', background: '#4a90e2', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '13px', fontWeight: 500 }}>Save</button>
+              <button className="rca-secondary" onClick={() => setShowAssignmentModal(false)} style={{ padding: '0.75rem 1.5rem', background: 'white', border: `1px solid ${BORDER}`, borderRadius: '8px', cursor: 'pointer', fontSize: '13px', color: INK, fontFamily: 'inherit' }}>Cancel</button>
+              <button className="rca-primary" onClick={saveAssignment} style={{ padding: '0.75rem 1.5rem', background: TEAL, color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: 600, fontFamily: 'inherit' }}>Save</button>
             </div>
           </div>
         </div>
