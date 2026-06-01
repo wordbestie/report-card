@@ -1,16 +1,16 @@
-export default async (req, context) => {
+export default async (req) => {
   if (req.method !== 'POST') {
     return new Response('Method not allowed', { status: 405 })
   }
 
   try {
-    const { studentName, assignments, average } = JSON.parse(req.body)
+    const { studentName, assignments, average } = await req.json()
 
     const assignmentDetails = assignments
       .map(a => `${a.title}: ${a.mark}% - ${a.description}`)
       .join('\n')
 
-    const prompt = `You are a teacher writing a report card comment for ${studentName}. 
+    const prompt = `You are a teacher writing a report card comment for ${studentName}.
 
 STUDENT'S PERFORMANCE:
 ${assignmentDetails}
@@ -28,7 +28,8 @@ Comment:`
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-api-key': context.env.CLAUDE_API_KEY
+        'x-api-key': process.env.CLAUDE_API_KEY,
+        'anthropic-version': '2023-06-01'
       },
       body: JSON.stringify({
         model: 'claude-sonnet-4-20250514',
@@ -38,7 +39,15 @@ Comment:`
     })
 
     const data = await response.json()
-    const comment = data.content[0]?.text || 'Error generating comment'
+
+    if (data.error) {
+      return new Response(JSON.stringify({ error: data.error.message || 'API error' }), {
+        status: 500,
+        headers: { 'Content-Type': 'application/json' }
+      })
+    }
+
+    const comment = data.content?.[0]?.text || 'Error generating comment'
 
     return new Response(JSON.stringify({ comment }), {
       status: 200,
