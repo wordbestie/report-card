@@ -145,19 +145,19 @@ export default function Dashboard({ user }) {
             >
               {cls.name}
             </button>
-            <button
+             <button
               onClick={() => renameClass(cls.id)}
-              style={{ padding: '0.5rem 0.75rem', background: '#f5f5f5', border: '1px solid #ddd', cursor: 'pointer' }}
-              title="Rename"
+              style={{ padding: '0.5rem 0.6rem', background: '#f5f5f5', border: '1px solid #ddd', cursor: 'pointer' }}
+              title="Rename class"
             >
               ✏️
             </button>
             <button
               onClick={() => duplicateClass(cls.id)}
-              style={{ padding: '0.5rem 0.75rem', background: '#f5f5f5', border: '1px solid #ddd', borderRadius: '0 4px 4px 0', cursor: 'pointer' }}
-              title="Duplicate"
+              style={{ padding: '0.5rem 0.6rem', background: '#f5f5f5', border: '1px solid #ddd', borderRadius: '0 4px 4px 0', cursor: 'pointer', fontSize: '11px', color: '#555' }}
+              title="Duplicate class (copies student list only)"
             >
-              📋
+              Copy
             </button>
           </div>
         ))}
