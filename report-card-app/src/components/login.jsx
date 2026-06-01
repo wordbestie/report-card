@@ -29,7 +29,7 @@ export default function Login() {
 
   return (
     <div style={{ maxWidth: '400px', margin: '5rem auto', padding: '2rem', background: 'white', borderRadius: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
-      <h1 style={{ marginBottom: '2rem', textAlign: 'center' }}>Report Card Generator</h1>
+      <h1 style={{ marginBottom: '2rem', textAlign: 'center' }}>Report Card Autopilot</h1>
       
       <form onSubmit={handleAuth}>
         <div style={{ marginBottom: '1rem' }}>
