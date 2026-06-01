@@ -2,6 +2,14 @@ import { useState, useEffect } from 'react'
 import { supabase } from '../utils/supabase'
 import Spreadsheet from './spreadsheet'
 
+const TEAL = '#1A8385'
+const TEAL_DARK = '#0E5F61'
+const TEAL_TINT = '#EAF5F4'
+const SAND = '#F7F4EF'
+const BORDER = '#E6E0D7'
+const INK = '#2C2A27'
+const MUTED = '#8A847B'
+
 export default function Dashboard({ user }) {
   const [classes, setClasses] = useState([])
   const [activeClass, setActiveClass] = useState(null)
@@ -86,51 +94,57 @@ export default function Dashboard({ user }) {
     }
   }
 
-  if (loading) return <div style={{ padding: '2rem', textAlign: 'center' }}>Loading classes...</div>
+  if (loading) return <div style={{ padding: '2rem', textAlign: 'center', color: MUTED }}>Loading classes...</div>
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f5f5f5' }}>
-      <div style={{ background: 'white', padding: '1rem', borderBottom: '1px solid #ddd', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h1>Report Card Autopilot 🚀</h1>
-        <button
+    <div style={{ minHeight: '100vh', background: SAND }}>
+      <style>{`
+        .rca-tab:hover { border-color: ${TEAL}; }
+        .rca-mini:hover { background: ${SAND}; }
+        .rca-primary:hover { filter: brightness(0.95); }
+        .rca-signout:hover { background: ${SAND}; }
+      `}</style>
+
+      <div style={{ background: 'white', padding: '1rem 1.25rem', borderBottom: `1px solid ${BORDER}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <h1 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: '20px', color: TEAL }}>Report Card Autopilot 🚀</h1>
+        <button className="rca-signout"
           onClick={() => supabase.auth.signOut()}
-          style={{ padding: '0.5rem 1rem', background: '#f5f5f5', border: '1px solid #ddd', borderRadius: '4px', cursor: 'pointer' }}
+          style={{ padding: '0.5rem 1rem', background: 'white', border: `1px solid ${BORDER}`, borderRadius: '8px', cursor: 'pointer', color: INK, fontSize: '14px', fontFamily: 'inherit' }}
         >
-          Sign Out
+          Sign out
         </button>
       </div>
 
-      <div style={{ padding: '0.75rem 1rem', background: 'white', borderBottom: '1px solid #ddd', display: 'flex', gap: '0.5rem', overflowX: 'auto', alignItems: 'flex-start' }}>
+      <div style={{ padding: '0.75rem 1.25rem', background: 'white', borderBottom: `1px solid ${BORDER}`, display: 'flex', gap: '0.5rem', overflowX: 'auto', alignItems: 'flex-start' }}>
         {classes.map(cls => {
           const active = activeClass === cls.id
           if (!active) {
             return (
-              <button
-                key={cls.id}
+              <button key={cls.id} className="rca-tab"
                 onClick={() => setActiveClass(cls.id)}
-                style={{ padding: '0.6rem 1rem', background: '#f5f5f5', color: '#333', border: '1px solid #ddd', borderRadius: '6px', cursor: 'pointer', fontSize: '13px', fontWeight: 500, whiteSpace: 'nowrap', alignSelf: 'stretch' }}
+                style={{ padding: '0.6rem 1rem', background: 'white', color: INK, border: `1px solid ${BORDER}`, borderRadius: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: 500, whiteSpace: 'nowrap', alignSelf: 'stretch', fontFamily: 'inherit' }}
               >
                 {cls.name}
               </button>
             )
           }
           return (
-            <div key={cls.id} style={{ minWidth: '160px', border: '2px solid #4a90e2', background: '#f0f6fe', borderRadius: '8px', padding: '8px' }}>
-              <div style={{ fontSize: '14px', fontWeight: 700, color: '#1f5fa8', padding: '2px 4px', whiteSpace: 'nowrap' }}>
+            <div key={cls.id} style={{ minWidth: '170px', border: `2px solid ${TEAL}`, background: TEAL_TINT, borderRadius: '10px', padding: '8px' }}>
+              <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: '14px', fontWeight: 600, color: TEAL_DARK, padding: '2px 4px', whiteSpace: 'nowrap' }}>
                 {cls.name}
               </div>
               <div style={{ display: 'flex', gap: '6px', marginTop: '8px' }}>
-                <button
+                <button className="rca-mini"
                   onClick={() => renameClass(cls.id)}
                   title="Rename this class"
-                  style={{ flex: 1, padding: '6px 0', background: 'white', border: '1px solid #ccc', borderRadius: '4px', cursor: 'pointer', fontSize: '11px', color: '#555' }}
+                  style={{ flex: 1, padding: '6px 0', background: 'white', border: `1px solid ${BORDER}`, borderRadius: '6px', cursor: 'pointer', fontSize: '11px', color: MUTED, fontFamily: 'inherit' }}
                 >
                   ✏️ Rename
                 </button>
-                <button
+                <button className="rca-mini"
                   onClick={() => duplicateClass(cls.id)}
                   title="Duplicate this class (copies the student list only)"
-                  style={{ flex: 1, padding: '6px 0', background: 'white', border: '1px solid #ccc', borderRadius: '4px', cursor: 'pointer', fontSize: '11px', color: '#555' }}
+                  style={{ flex: 1, padding: '6px 0', background: 'white', border: `1px solid ${BORDER}`, borderRadius: '6px', cursor: 'pointer', fontSize: '11px', color: MUTED, fontFamily: 'inherit' }}
                 >
                   Copy
                 </button>
@@ -138,9 +152,9 @@ export default function Dashboard({ user }) {
             </div>
           )
         })}
-        <button
+        <button className="rca-primary"
           onClick={createNewClass}
-          style={{ padding: '0.6rem 1rem', background: '#4a90e2', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 500, whiteSpace: 'nowrap', alignSelf: 'stretch' }}
+          style={{ padding: '0.6rem 1rem', background: TEAL, color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, whiteSpace: 'nowrap', alignSelf: 'stretch', fontFamily: "'Poppins', sans-serif", fontSize: '13px' }}
         >
           + New Class
         </button>
