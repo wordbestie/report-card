@@ -22,7 +22,6 @@ export default function Spreadsheet({ classId, user }) {
   const loadData = async () => {
     try {
       setLoading(true)
-
       const { data: classRow } = await supabase
         .from('classes').select('grading_system, comment_length').eq('id', classId).maybeSingle()
       if (classRow) {
@@ -31,11 +30,9 @@ export default function Spreadsheet({ classId, user }) {
           comment_length: classRow.comment_length || 3
         })
       }
-
       const { data: studentsData, error: studentsError } = await supabase
         .from('students').select('*').eq('class_id', classId).order('created_at')
       if (studentsError) throw studentsError
-
       const paddedStudents = [
         ...(studentsData || []),
         ...Array(Math.max(0, NUM_ROWS - (studentsData?.length || 0))).fill(null).map((_, i) => ({
@@ -43,19 +40,16 @@ export default function Spreadsheet({ classId, user }) {
         }))
       ]
       setStudents(paddedStudents)
-
       const { data: assignmentsData, error: assignmentsError } = await supabase
         .from('assignments').select('*').eq('class_id', classId).order('created_at')
       if (assignmentsError) throw assignmentsError
       setAssignments(assignmentsData || [])
-
       const { data: marksData, error: marksError } = await supabase
         .from('marks').select('*').in('assignment_id', (assignmentsData || []).map(a => a.id))
       if (marksError) throw marksError
       const marksMap = {}
       marksData?.forEach(m => { marksMap[`${m.student_id}-${m.assignment_id}`] = m.mark })
       setMarks(marksMap)
-
       const { data: commentsData, error: commentsError } = await supabase
         .from('comments').select('*').eq('class_id', classId)
       if (commentsError) throw commentsError
@@ -71,7 +65,7 @@ export default function Spreadsheet({ classId, user }) {
 
   const markToNumber = (raw, system) => {
     if (raw === undefined || raw === null || String(raw).trim() === '') return null
-    const v = String(raw).trim().toUpperCase()
+    const v = String(raw).trim().toUpperCase().replace(/\s+/g, '')
     if (v === 'I' || v === 'R' || v === 'F') return 0
     if (system === 'letter') {
       const map = { 'A+':95,'A':87,'A-':83,'B+':78,'B':75,'B-':71,'C+':68,'C':65,'C-':61,'D+':58,'D':55,'D-':51 }
@@ -87,47 +81,54 @@ export default function Spreadsheet({ classId, user }) {
 
   const numberToDisplay = (avg, system) => {
     if (avg === null || avg === undefined) return '—'
-    if (system === 'letter') {
-      if (avg >= 80) return 'A'; if (avg >= 70) return 'B'; if (avg >= 60) return 'C'; if (avg >= 50) return 'D'; return 'F'
-    }
-    if (system === 'level') {
-      if (avg >= 80) return '4'; if (avg >= 70) return '3'; if (avg >= 60) return '2'; if (avg >= 50) return '1'; return 'R'
-    }
-    return `${Math.round(avg * 10) / 10}%`
+    if (system === 'percentage') return `${Math.round(avg * 10) / 10}%`
+    let base, suffix
+    if (avg >= 80) { base = 4; suffix = avg >= 90 ? '+' : avg >= 85 ? '' : '-' }
+    else if (avg >= 70) { base = 3; suffix = avg >= 77 ? '+' : avg >= 73 ? '' : '-' }
+    else if (avg >= 60) { base = 2; suffix = avg >= 67 ? '+' : avg >= 63 ? '' : '-' }
+    else if (avg >= 50) { base = 1; suffix = avg >= 57 ? '+' : avg >= 53 ? '' : '-' }
+    else { return system === 'level' ? 'R' : 'F' }
+    if (system === 'level') return `${base}${suffix}`
+    const letters = { 4: 'A', 3: 'B', 2: 'C', 1: 'D' }
+    return `${letters[base]}${suffix}`
   }
 
-  const updateStudentName = async (index, newName) => {
+  const handleNameChange = (index, newName) => {
+    const updated = [...students]
+    updated[index] = { ...updated[index], name: newName }
+    setStudents(updated)
+  }
+
+  const handleNameBlur = async (index) => {
     const student = students[index]
-    const updatedStudents = [...students]
-    updatedStudents[index] = { ...student, name: newName }
-    setStudents(updatedStudents)
-    if (student.temp && newName.trim()) {
+    const name = (student.name || '').trim()
+    if (!name) return
+    if (student.temp) {
       try {
         const { data, error } = await supabase
-          .from('students').insert([{ name: newName.trim(), class_id: classId, pronouns: student.pronouns || 'auto' }]).select()
+          .from('students').insert([{ name, class_id: classId, pronouns: student.pronouns || 'auto' }]).select()
         if (error) throw error
-        const refreshed = [...updatedStudents]
-        refreshed[index] = data[0]
-        setStudents(refreshed)
-      } catch (error) { alert(error.message) }
-    } else if (!student.temp && newName.trim()) {
+        const updated = [...students]
+        updated[index] = data[0]
+        setStudents(updated)
+      } catch (e) { alert(e.message) }
+    } else {
       try {
-        const { error } = await supabase.from('students').update({ name: newName.trim() }).eq('id', student.id)
-        if (error) throw error
-      } catch (error) { alert(error.message) }
+        await supabase.from('students').update({ name }).eq('id', student.id)
+      } catch (e) { alert(e.message) }
     }
   }
 
   const updatePronoun = async (index, value) => {
     const student = students[index]
-    const updatedStudents = [...students]
-    updatedStudents[index] = { ...student, pronouns: value }
-    setStudents(updatedStudents)
+    const updated = [...students]
+    updated[index] = { ...student, pronouns: value }
+    setStudents(updated)
     if (!student.temp && student.id) {
       try {
         await supabase.from('students').update({ pronouns: value }).eq('id', student.id)
-        generateComment(student.id)
-      } catch (error) { alert(error.message) }
+        generateComment(student.id, marks, value)
+      } catch (e) { alert(e.message) }
     }
   }
 
@@ -197,9 +198,10 @@ export default function Spreadsheet({ classId, user }) {
     return nums.reduce((x, y) => x + y, 0) / nums.length
   }
 
-  const generateComment = async (studentId, marksData = marks) => {
+  const generateComment = async (studentId, marksData = marks, pronounsOverride = null) => {
     const student = students.find(s => s.id === studentId)
     if (!student || !student.name) return
+    const pronouns = pronounsOverride || student.pronouns || 'auto'
     const studentAssignments = assignments
       .map(a => ({ title: a.title, description: a.description, mark: marksData[`${studentId}-${a.id}`] }))
       .filter(a => a.mark !== undefined && a.mark !== '')
@@ -212,7 +214,7 @@ export default function Spreadsheet({ classId, user }) {
         body: JSON.stringify({
           studentName: student.name,
           assignments: studentAssignments,
-          pronouns: student.pronouns || 'auto',
+          pronouns,
           commentLength: classSettings.comment_length || 3
         })
       })
@@ -244,8 +246,16 @@ export default function Spreadsheet({ classId, user }) {
 
   return (
     <div style={{ padding: '1rem' }}>
-      <div style={{ fontSize: '12px', color: '#666', marginBottom: '8px' }}>
-        Enter marks as {systemLabel}. You can also type <strong>I</strong> (Incomplete) or <strong>R</strong> (Remedial). Click an assignment header to edit it.
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', gap: '12px', flexWrap: 'wrap' }}>
+        <div style={{ fontSize: '12px', color: '#666' }}>
+          Enter marks as {systemLabel}. You can also type <strong>I</strong> (Incomplete) or <strong>R</strong> (Remedial). Click an assignment header to edit it.
+        </div>
+        {assignments.length < 10 && (
+          <button onClick={() => { setEditingAssignmentIndex(assignments.length); openAssignmentModal(assignments.length) }}
+            style={{ padding: '0.5rem 1rem', background: '#4a90e2', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 500, whiteSpace: 'nowrap' }}>
+            + Add Assignment
+          </button>
+        )}
       </div>
       <div style={{ background: 'white', borderRadius: '8px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
         <div style={{ overflowX: 'auto' }}>
@@ -266,9 +276,9 @@ export default function Spreadsheet({ classId, user }) {
             </thead>
             <tbody>
               {students.map((student, idx) => (
-                <tr key={student.id} style={{ borderBottom: '1px solid #ddd' }}>
+                <tr key={idx} style={{ borderBottom: '1px solid #ddd' }}>
                   <td style={{ padding: '8px', minWidth: '150px' }}>
-                    <input type="text" value={student.name} onChange={(e) => updateStudentName(idx, e.target.value)} placeholder={`Student ${idx + 1}`}
+                    <input type="text" value={student.name} onChange={(e) => handleNameChange(idx, e.target.value)} onBlur={() => handleNameBlur(idx)} placeholder={`Student ${idx + 1}`}
                       style={{ width: '100%', padding: '6px', border: '1px solid #ddd', borderRadius: '4px', fontSize: '12px' }} />
                     <select value={student.pronouns || 'auto'} onChange={(e) => updatePronoun(idx, e.target.value)}
                       style={{ marginTop: '4px', width: '100%', fontSize: '10px', padding: '2px', border: '1px solid #eee', borderRadius: '3px', color: '#666' }}>
@@ -306,13 +316,6 @@ export default function Spreadsheet({ classId, user }) {
           </table>
         </div>
       </div>
-
-      {assignments.length < 10 && (
-        <button onClick={() => { setEditingAssignmentIndex(assignments.length); openAssignmentModal(assignments.length) }}
-          style={{ marginTop: '1rem', padding: '0.75rem 1.5rem', background: '#4a90e2', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 500 }}>
-          + Add Assignment
-        </button>
-      )}
 
       {showAssignmentModal && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
