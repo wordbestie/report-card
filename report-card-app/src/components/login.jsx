@@ -5,6 +5,7 @@ const TEAL = '#1A8385'
 const TEAL_DARK = '#0E5F61'
 const TEAL_TINT = '#EAF5F4'
 const AMBER = '#F4A259'
+const AMBER_TEXT = '#B5641E'
 const SAND = '#F7F4EF'
 const BORDER = '#E6E0D7'
 const INK = '#2C2A27'
@@ -56,6 +57,9 @@ export default function Login() {
     setTimeout(() => { if (emailRef.current) emailRef.current.focus() }, 400)
   }
 
+  const accent = isSignUp ? AMBER : TEAL
+  const accentText = isSignUp ? AMBER_TEXT : TEAL
+
   const Check = ({ lead, children }) => (
     <div style={{ display: 'flex', alignItems: 'flex-start', marginBottom: '11px' }}>
       <span style={{ color: TEAL, fontWeight: 700, fontSize: '15px', lineHeight: 1.5, marginRight: '10px' }}>✓</span>
@@ -73,13 +77,12 @@ export default function Login() {
 
   const tabStyle = (active) => ({
     flex: 1, padding: '0.55rem 0', textAlign: 'center', fontSize: '14px', fontWeight: 600,
-    border: 'none', background: active ? '#fff' : 'transparent', color: active ? TEAL : MUTED,
+    border: 'none', background: active ? '#fff' : 'transparent', color: active ? accentText : MUTED,
     borderRadius: '8px', boxShadow: active ? '0 1px 3px rgba(0,0,0,0.08)' : 'none', cursor: 'pointer', fontFamily: 'inherit'
   })
 
-  const linkStyle = { background: 'none', border: 'none', color: TEAL, fontWeight: 600, cursor: 'pointer', fontSize: '14px', padding: 0, fontFamily: 'inherit' }
   const inputStyle = { width: '100%', padding: '.7rem', border: `1px solid ${BORDER}`, borderRadius: '8px', fontSize: '14px', fontFamily: 'inherit', color: INK, background: '#fff', boxSizing: 'border-box' }
-  const cardStyle = { background: '#fff', border: `1px solid ${BORDER}`, borderRadius: '16px', padding: '24px' }
+  const cardStyle = { background: '#fff', border: `1px solid ${BORDER}`, borderRadius: '16px', padding: '24px', display: 'flex', flexDirection: 'column' }
 
   return (
     <div style={{ background: SAND, color: INK }}>
@@ -88,7 +91,7 @@ export default function Login() {
         .rca-cta:hover { filter:brightness(.96); }
         .rca-primary:hover { filter:brightness(.95); }
         .rca-pill:hover { background:rgba(255,255,255,.24); }
-        .rca-link:hover { text-decoration:underline; }
+        .rca-a:hover { text-decoration:underline; }
         .lp-brand { font-size: clamp(15px, 4.5vw, 18px); }
         @media (max-width: 600px) {
           .lp-topbar { padding: 12px 16px !important; }
@@ -133,9 +136,11 @@ export default function Login() {
             <Check>Fully generated comments that adapt as new marks are added</Check>
             <Check>Works for letter grades, levels or percentages</Check>
             <Check>Copy, CSV and PDF export</Check>
+            <Check>Annual subscription. Cancel anytime.</Check>
+            <Check>Secure login. Your data stays private.</Check>
             <button className="rca-cta" onClick={startSignUp}
-              style={{ marginTop: '8px', width: '100%', padding: '0.8rem', background: AMBER, color: INK, border: 'none', borderRadius: '10px', cursor: 'pointer', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif" }}>
-              Get started
+              style={{ marginTop: 'auto', width: '100%', padding: '0.85rem', background: AMBER, color: INK, border: 'none', borderRadius: '10px', cursor: 'pointer', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif" }}>
+              Get started 🚀
             </button>
           </div>
 
@@ -144,25 +149,18 @@ export default function Login() {
               <button type="button" onClick={() => setIsSignUp(false)} style={tabStyle(!isSignUp)}>Log in</button>
               <button type="button" onClick={() => setIsSignUp(true)} style={tabStyle(isSignUp)}>Sign up</button>
             </div>
-            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600, fontSize: '17px', marginBottom: '14px' }}>{isSignUp ? 'Create your account' : 'Welcome back'}</h3>
-            <form onSubmit={handleAuth}>
+            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600, fontSize: '17px', marginBottom: '4px' }}>{isSignUp ? 'Create your account' : 'Welcome back'}</h3>
+            {isSignUp && <p style={{ color: MUTED, fontSize: '12px', marginBottom: '14px' }}>We'll email you a confirmation link to verify your address.</p>}
+            <form onSubmit={handleAuth} style={{ display: 'flex', flexDirection: 'column', flex: 1, marginTop: isSignUp ? 0 : '10px' }}>
               <label style={{ display: 'block', marginBottom: '5px', fontWeight: 600, fontSize: '13px' }}>Email</label>
               <input ref={emailRef} className="rca-inp" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required style={{ ...inputStyle, marginBottom: '14px' }} />
               <label style={{ display: 'block', marginBottom: '5px', fontWeight: 600, fontSize: '13px' }}>Password</label>
               <input className="rca-inp" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required style={{ ...inputStyle, marginBottom: '16px' }} />
               <button className="rca-primary" type="submit" disabled={loading}
-                style={{ width: '100%', padding: '.75rem', background: isSignUp ? TEAL_DARK : TEAL, color: '#fff', border: 'none', borderRadius: '8px', cursor: loading ? 'default' : 'pointer', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif", opacity: loading ? 0.7 : 1 }}>
+                style={{ marginTop: 'auto', width: '100%', padding: '.85rem', background: accent, color: isSignUp ? INK : '#fff', border: 'none', borderRadius: '8px', cursor: loading ? 'default' : 'pointer', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif", opacity: loading ? 0.7 : 1 }}>
                 {loading ? 'Working…' : isSignUp ? 'Create account' : 'Log in'}
               </button>
             </form>
-            {isSignUp && <p style={{ textAlign: 'center', color: MUTED, fontSize: '12px', marginTop: '12px' }}>We'll email you a confirmation link to verify your address.</p>}
-            <div style={{ textAlign: 'center', marginTop: '16px', paddingTop: '16px', borderTop: `1px solid ${BORDER}`, fontSize: '14px', color: MUTED }}>
-              {isSignUp ? (
-                <>Already have an account? <button type="button" className="rca-link" onClick={() => setIsSignUp(false)} style={linkStyle}>Log in</button></>
-              ) : (
-                <>New here? <button type="button" className="rca-link" onClick={() => setIsSignUp(true)} style={linkStyle}>Create an account</button></>
-              )}
-            </div>
           </div>
         </div>
       </div>
@@ -184,8 +182,15 @@ export default function Login() {
         )}
       </div>
 
-      <div style={{ textAlign: 'center', color: MUTED, fontSize: '13px', padding: '0 20px 28px' }}>
-        Report Card Autopilot 🚀 — mark tracking and report card comments, on autopilot.
+      <div style={{ background: '#fff', borderTop: `1px solid ${BORDER}` }}>
+        <div style={{ maxWidth: '760px', margin: '0 auto', padding: '28px 20px', textAlign: 'center' }}>
+          <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600, fontSize: '16px', color: INK, marginBottom: '8px' }}>Contact us!</div>
+          <div style={{ fontSize: '14px', color: MUTED, lineHeight: 1.8 }}>
+            Email <a className="rca-a" href="mailto:rebecca@reportcardautopilot.com" style={{ color: TEAL, fontWeight: 600, textDecoration: 'none' }}>rebecca@reportcardautopilot.com</a><br />
+            Instagram <a className="rca-a" href="https://instagram.com/reportcardautopilot" target="_blank" rel="noreferrer" style={{ color: TEAL, fontWeight: 600, textDecoration: 'none' }}>@reportcardautopilot</a>
+          </div>
+          <div style={{ marginTop: '16px', fontSize: '12px', color: MUTED }}>Report Card Autopilot 🚀 — mark tracking and report card comments, on autopilot.</div>
+        </div>
       </div>
 
     </div>
