@@ -94,6 +94,27 @@ export default function Dashboard({ user }) {
     }
   }
 
+  const deleteClass = async (classId, e) => {
+    if (e) e.stopPropagation()
+    const classItem = classes.find(c => c.id === classId)
+    if (!confirm(`Delete "${classItem?.name}"?\n\nThis permanently removes the class and any students, marks and comments in it. This cannot be undone.`)) return
+    try {
+      const { data: assigns } = await supabase.from('assignments').select('id').eq('class_id', classId)
+      const assignmentIds = (assigns || []).map(a => a.id)
+      await supabase.from('comments').delete().eq('class_id', classId)
+      if (assignmentIds.length) await supabase.from('marks').delete().in('assignment_id', assignmentIds)
+      await supabase.from('assignments').delete().eq('class_id', classId)
+      await supabase.from('students').delete().eq('class_id', classId)
+      const { error } = await supabase.from('classes').delete().eq('id', classId)
+      if (error) throw error
+      const remaining = classes.filter(c => c.id !== classId)
+      setClasses(remaining)
+      if (activeClass === classId) setActiveClass(remaining[0]?.id || null)
+    } catch (error) {
+      alert(error.message)
+    }
+  }
+
   if (loading) return <div style={{ padding: '2rem', textAlign: 'center', color: MUTED }}>Loading classes...</div>
 
   return (
@@ -103,59 +124,54 @@ export default function Dashboard({ user }) {
         .rca-mini:hover { background: ${SAND}; }
         .rca-primary:hover { filter: brightness(0.95); }
         .rca-signout:hover { background: ${SAND}; }
+        .rca-del:hover { color:#B00020; border-color:#B00020; }
       `}</style>
 
       <div style={{ background: 'white', padding: '1rem 1.25rem', borderBottom: `1px solid ${BORDER}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h1 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: '20px', color: TEAL }}>Report Card Autopilot 🚀</h1>
         <button className="rca-signout"
           onClick={() => supabase.auth.signOut()}
-          style={{ padding: '0.5rem 1rem', background: 'white', border: `1px solid ${BORDER}`, borderRadius: '8px', cursor: 'pointer', color: INK, fontSize: '14px', fontFamily: 'inherit' }}
-        >
+          style={{ padding: '0.5rem 1rem', background: 'white', border: `1px solid ${BORDER}`, borderRadius: '8px', cursor: 'pointer', color: INK, fontSize: '14px', fontFamily: 'inherit' }}>
           Sign out
         </button>
       </div>
 
-      <div style={{ padding: '0.75rem 1.25rem', background: 'white', borderBottom: `1px solid ${BORDER}`, display: 'flex', gap: '0.5rem', overflowX: 'auto', alignItems: 'flex-start' }}>
+      <div style={{ padding: '0.85rem 1.25rem', background: 'white', borderBottom: `1px solid ${BORDER}`, display: 'flex', gap: '0.75rem', overflowX: 'auto', alignItems: 'flex-start' }}>
         {classes.map(cls => {
           const active = activeClass === cls.id
-          if (!active) {
-            return (
-              <button key={cls.id} className="rca-tab"
-                onClick={() => setActiveClass(cls.id)}
-                style={{ padding: '0.6rem 1rem', background: 'white', color: INK, border: `1px solid ${BORDER}`, borderRadius: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: 500, whiteSpace: 'nowrap', alignSelf: 'stretch', fontFamily: 'inherit' }}
-              >
-                {cls.name}
-              </button>
-            )
-          }
           return (
-            <div key={cls.id} style={{ minWidth: '170px', border: `2px solid ${TEAL}`, background: TEAL_TINT, borderRadius: '10px', padding: '8px' }}>
-              <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: '14px', fontWeight: 600, color: TEAL_DARK, padding: '2px 4px', whiteSpace: 'nowrap' }}>
-                {cls.name}
-              </div>
-              <div style={{ display: 'flex', gap: '6px', marginTop: '8px' }}>
-                <button className="rca-mini"
-                  onClick={() => renameClass(cls.id)}
-                  title="Rename this class"
-                  style={{ flex: 1, padding: '6px 0', background: 'white', border: `1px solid ${BORDER}`, borderRadius: '6px', cursor: 'pointer', fontSize: '11px', color: MUTED, fontFamily: 'inherit' }}
-                >
-                  ✏️ Rename
+            <div key={cls.id} style={{ position: 'relative', alignSelf: 'stretch' }}>
+              <button type="button" className="rca-del" onClick={(e) => deleteClass(cls.id, e)} title="Delete this class"
+                style={{ position: 'absolute', top: '4px', right: '5px', width: '18px', height: '18px', borderRadius: '50%', border: `1px solid ${BORDER}`, background: '#fff', color: MUTED, cursor: 'pointer', fontSize: '11px', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0, zIndex: 2 }}>
+                ×
+              </button>
+              {active ? (
+                <div style={{ minWidth: '170px', height: '100%', border: `2px solid ${TEAL}`, background: TEAL_TINT, borderRadius: '10px', padding: '8px' }}>
+                  <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: '14px', fontWeight: 600, color: TEAL_DARK, padding: '2px 22px 0 4px', whiteSpace: 'nowrap' }}>
+                    {cls.name}
+                  </div>
+                  <div style={{ display: 'flex', gap: '6px', marginTop: '8px' }}>
+                    <button className="rca-mini" onClick={() => renameClass(cls.id)} title="Rename this class"
+                      style={{ flex: 1, padding: '6px 0', background: 'white', border: `1px solid ${BORDER}`, borderRadius: '6px', cursor: 'pointer', fontSize: '11px', color: MUTED, fontFamily: 'inherit' }}>
+                      ✏️ Rename
+                    </button>
+                    <button className="rca-mini" onClick={() => duplicateClass(cls.id)} title="Duplicate this class (copies the student list only)"
+                      style={{ flex: 1, padding: '6px 0', background: 'white', border: `1px solid ${BORDER}`, borderRadius: '6px', cursor: 'pointer', fontSize: '11px', color: MUTED, fontFamily: 'inherit' }}>
+                      Copy
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button className="rca-tab" onClick={() => setActiveClass(cls.id)}
+                  style={{ padding: '0.6rem 1.4rem 0.6rem 1rem', height: '100%', background: 'white', color: INK, border: `1px solid ${BORDER}`, borderRadius: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: 500, whiteSpace: 'nowrap', fontFamily: 'inherit' }}>
+                  {cls.name}
                 </button>
-                <button className="rca-mini"
-                  onClick={() => duplicateClass(cls.id)}
-                  title="Duplicate this class (copies the student list only)"
-                  style={{ flex: 1, padding: '6px 0', background: 'white', border: `1px solid ${BORDER}`, borderRadius: '6px', cursor: 'pointer', fontSize: '11px', color: MUTED, fontFamily: 'inherit' }}
-                >
-                  Copy
-                </button>
-              </div>
+              )}
             </div>
           )
         })}
-        <button className="rca-primary"
-          onClick={createNewClass}
-          style={{ padding: '0.6rem 1rem', background: TEAL, color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, whiteSpace: 'nowrap', alignSelf: 'stretch', fontFamily: "'Poppins', sans-serif", fontSize: '13px' }}
-        >
+        <button className="rca-primary" onClick={createNewClass}
+          style={{ padding: '0.6rem 1rem', background: TEAL, color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, whiteSpace: 'nowrap', alignSelf: 'stretch', fontFamily: "'Poppins', sans-serif", fontSize: '13px' }}>
           + New Class
         </button>
       </div>
