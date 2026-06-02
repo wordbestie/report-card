@@ -6,6 +6,7 @@ const TEAL_DARK = '#0E5F61'
 const TEAL_TINT = '#EAF5F4'
 const AMBER = '#F4A259'
 const AMBER_TEXT = '#B5641E'
+const LIGHT_AMBER = '#FDEBD8'
 const SAND = '#F7F4EF'
 const BORDER = '#E6E0D7'
 const INK = '#2C2A27'
@@ -72,10 +73,12 @@ export default function Login() {
   const accentText = isSignUp ? AMBER_TEXT : TEAL
 
   const Check = ({ lead, children }) => (
-    <div style={{ marginBottom: '14px', fontSize: '16px', lineHeight: 1.55 }}>
-      <span style={{ color: TEAL, fontWeight: 700, marginRight: '8px' }}>✓</span>
-      {lead && <span style={{ color: TEAL_DARK, fontWeight: 600 }}>{lead} — </span>}
-      <span style={{ color: INK }}>{children}</span>
+    <div style={{ display: 'flex', alignItems: 'flex-start', marginBottom: '14px', fontSize: '16px', lineHeight: 1.55 }}>
+      <span style={{ color: TEAL, fontWeight: 700, marginRight: '8px', flexShrink: 0 }}>✓</span>
+      <span style={{ flex: 1 }}>
+        {lead && <span style={{ color: TEAL_DARK, fontWeight: 600 }}>{lead} — </span>}
+        <span style={{ color: INK }}>{children}</span>
+      </span>
     </div>
   )
 
@@ -148,7 +151,7 @@ export default function Login() {
             </button>
           </div>
 
-          <div ref={authRef} style={{ ...cardStyle, flex: '1 1 320px', maxWidth: '380px', boxShadow: '0 4px 24px rgba(44,42,39,.06)', padding: '22px' }}>
+          <div ref={authRef} style={{ ...cardStyle, flex: '1 1 320px', maxWidth: '380px', boxShadow: '0 4px 24px rgba(44,42,39,.06)', padding: '22px', background: isSignUp ? LIGHT_AMBER : '#fff' }}>
             <div style={{ display: 'flex', gap: '4px', background: SAND, padding: '4px', borderRadius: '10px', marginBottom: '18px' }}>
               <button type="button" onClick={() => setIsSignUp(false)} style={tabStyle(!isSignUp)}>Log in</button>
               <button type="button" onClick={() => setIsSignUp(true)} style={tabStyle(isSignUp)}>Sign up</button>
