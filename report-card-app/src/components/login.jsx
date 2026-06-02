@@ -3,6 +3,7 @@ import { supabase } from '../utils/supabase'
 
 const TEAL = '#1A8385'
 const TEAL_DARK = '#0E5F61'
+const TEAL_TINT = '#EAF5F4'
 const AMBER = '#F4A259'
 const SAND = '#F7F4EF'
 const BORDER = '#E6E0D7'
@@ -18,6 +19,7 @@ export default function Login() {
   const [loading, setLoading] = useState(false)
   const [isSignUp, setIsSignUp] = useState(false)
   const authRef = useRef(null)
+  const emailRef = useRef(null)
   const videoRef = useRef(null)
 
   useEffect(() => {
@@ -48,6 +50,11 @@ export default function Login() {
   }
 
   const scrollToAuth = () => { if (authRef.current) authRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' }) }
+  const startSignUp = () => {
+    setIsSignUp(true)
+    scrollToAuth()
+    setTimeout(() => { if (emailRef.current) emailRef.current.focus() }, 400)
+  }
 
   const Check = ({ lead, children }) => (
     <div style={{ display: 'flex', alignItems: 'flex-start', marginBottom: '11px' }}>
@@ -72,70 +79,75 @@ export default function Login() {
 
   const linkStyle = { background: 'none', border: 'none', color: TEAL, fontWeight: 600, cursor: 'pointer', fontSize: '14px', padding: 0, fontFamily: 'inherit' }
   const inputStyle = { width: '100%', padding: '.7rem', border: `1px solid ${BORDER}`, borderRadius: '8px', fontSize: '14px', fontFamily: 'inherit', color: INK, background: '#fff', boxSizing: 'border-box' }
+  const cardStyle = { background: '#fff', border: `1px solid ${BORDER}`, borderRadius: '16px', padding: '24px' }
 
   return (
-    <div style={{ minHeight: '100vh', background: SAND, color: INK }}>
+    <div style={{ background: SAND, color: INK }}>
       <style>{`
         .rca-inp:focus { border-color:${TEAL}; outline:none; box-shadow:0 0 0 3px rgba(26,131,133,.15); }
         .rca-cta:hover { filter:brightness(.96); }
         .rca-primary:hover { filter:brightness(.95); }
         .rca-pill:hover { background:rgba(255,255,255,.24); }
         .rca-link:hover { text-decoration:underline; }
+        .lp-brand { font-size: clamp(15px, 4.5vw, 18px); }
+        @media (max-width: 600px) {
+          .lp-topbar { padding: 12px 16px !important; }
+          .lp-section { padding-left: 16px !important; padding-right: 16px !important; }
+        }
       `}</style>
 
-      <div style={{ maxWidth: '960px', margin: '0 auto', padding: '22px 18px' }}>
-
-        <div style={{ position: 'relative', aspectRatio: '16 / 9', width: '100%', borderRadius: '16px', overflow: 'hidden', background: TEAL_DARK }}>
-          <video ref={videoRef} src={VIDEO_SRC} autoPlay muted loop playsInline preload="auto"
-            style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-          <div style={{ position: 'absolute', inset: 0, background: 'rgba(14,95,97,0.5)' }} />
-          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 18px' }}>
-            <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: '18px', color: '#fff' }}>Report Card Autopilot 🚀</span>
-            <button className="rca-pill" onClick={scrollToAuth}
-              style={{ border: '1px solid rgba(255,255,255,.8)', color: '#fff', background: 'rgba(255,255,255,.14)', padding: '7px 16px', borderRadius: '999px', cursor: 'pointer', fontWeight: 600, fontSize: '13px', fontFamily: 'inherit' }}>
-              Log in <span style={{ color: 'rgba(255,255,255,.65)', margin: '0 7px' }}>•</span> Sign up
-            </button>
-          </div>
-          <div style={{ position: 'absolute', left: 0, right: 0, bottom: '18px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <div style={{ fontSize: '20px', letterSpacing: '3px', color: STAR }}>★ ★ ★ ★ ★</div>
-            <div style={{ marginTop: '6px', color: 'rgba(255,255,255,.92)', fontSize: '13px', fontWeight: 600 }}>Five-star simple.</div>
-          </div>
+      <div style={{ position: 'relative', width: '100%', height: 'clamp(300px, 46vw, 520px)', overflow: 'hidden', background: TEAL_DARK }}>
+        <video ref={videoRef} src={VIDEO_SRC} autoPlay muted loop playsInline preload="auto"
+          style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '130px', background: 'linear-gradient(180deg, rgba(14,95,97,0.7), rgba(14,95,97,0))' }} />
+        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '130px', background: 'linear-gradient(0deg, rgba(14,95,97,0.7), rgba(14,95,97,0))' }} />
+        <div className="lp-topbar" style={{ position: 'absolute', top: 0, left: 0, right: 0, maxWidth: '1040px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px' }}>
+          <span className="lp-brand" style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, color: '#fff' }}>Report Card Autopilot 🚀</span>
+          <button className="rca-pill" onClick={scrollToAuth}
+            style={{ border: '1px solid rgba(255,255,255,.8)', color: '#fff', background: 'rgba(255,255,255,.14)', padding: '7px 16px', borderRadius: '999px', cursor: 'pointer', fontWeight: 600, fontSize: '13px', fontFamily: 'inherit', whiteSpace: 'nowrap' }}>
+            Log in <span style={{ color: 'rgba(255,255,255,.65)', margin: '0 7px' }}>•</span> Sign up
+          </button>
         </div>
-
-        <div style={{ maxWidth: '660px', margin: '38px auto', textAlign: 'center' }}>
-          <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(22px,4vw,30px)', lineHeight: 1.2, marginBottom: '12px' }}>Stop dreading your report cards.</h2>
-          <p style={{ fontSize: '16px', lineHeight: 1.6, color: MUTED, marginBottom: '32px' }}>Get them done way faster WITHOUT sacrificing quality or custom tailoring.</p>
-          <div style={{ maxWidth: '560px', margin: '0 auto', textAlign: 'left' }}>
-            <Check lead="Zero learning curve">it looks like the gradebook you already use</Check>
-            <Check lead="Barely any setup">add a class, some marks and THAT'S IT</Check>
-            <Check lead="Minutes, not weekends">comments automatically load based on the marks/assignments you input</Check>
-            <Check lead="Fully customized">sensible comments in everyday language tailored to the student, the assignments and their achievements</Check>
-          </div>
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: '18px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <div style={{ fontSize: '20px', letterSpacing: '3px', color: STAR }}>★ ★ ★ ★ ★</div>
+          <div style={{ marginTop: '6px', color: '#fff', fontSize: '13px', fontWeight: 600 }}>Five-star simple.</div>
         </div>
+      </div>
 
-        <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', alignItems: 'stretch', marginBottom: '40px' }}>
-          <div style={{ flex: '1 1 300px', background: '#fff', border: `1px solid ${BORDER}`, borderRadius: '16px', padding: '24px' }}>
+      <div className="lp-section" style={{ maxWidth: '660px', margin: '0 auto', padding: '44px 20px 8px', textAlign: 'center' }}>
+        <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(24px,5vw,32px)', lineHeight: 1.2, marginBottom: '12px' }}>Stop dreading your report cards.</h2>
+        <p style={{ fontSize: '16px', lineHeight: 1.6, color: MUTED, marginBottom: '32px' }}>Get them done way faster WITHOUT sacrificing quality or custom tailoring.</p>
+        <div style={{ maxWidth: '560px', margin: '0 auto', textAlign: 'left' }}>
+          <Check lead="Zero learning curve">it looks like the gradebook you already use</Check>
+          <Check lead="Barely any setup">add a class, some marks and THAT'S IT</Check>
+          <Check lead="Minutes, not weekends">comments automatically load based on the marks/assignments you input</Check>
+          <Check lead="Fully customized">sensible comments in everyday language tailored to the student, the assignments and their achievements</Check>
+        </div>
+      </div>
+
+      <div style={{ background: TEAL_TINT, borderTop: `1px solid ${BORDER}`, borderBottom: `1px solid ${BORDER}`, marginTop: '36px' }}>
+        <div className="lp-section" style={{ maxWidth: '900px', margin: '0 auto', padding: '40px 20px', display: 'flex', gap: '24px', flexWrap: 'wrap', alignItems: 'stretch', justifyContent: 'center' }}>
+          <div style={{ ...cardStyle, flex: '1 1 300px' }}>
             <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: '42px', marginBottom: '16px' }}>$47<span style={{ fontSize: '18px', color: MUTED, fontWeight: 600 }}>/year</span></div>
             <Check>Unlimited classes and students</Check>
             <Check>Fully generated comments that adapt as new marks are added</Check>
             <Check>Works for letter grades, levels or percentages</Check>
             <Check>Copy, CSV and PDF export</Check>
-            <button className="rca-cta" onClick={() => { setIsSignUp(true); scrollToAuth() }}
+            <button className="rca-cta" onClick={startSignUp}
               style={{ marginTop: '8px', width: '100%', padding: '0.8rem', background: AMBER, color: INK, border: 'none', borderRadius: '10px', cursor: 'pointer', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif" }}>
               Get started
             </button>
           </div>
 
-          <div ref={authRef} style={{ flex: '1 1 320px', maxWidth: '380px', background: '#fff', border: `1px solid ${BORDER}`, borderRadius: '16px', boxShadow: '0 4px 24px rgba(44,42,39,.06)', padding: '22px' }}>
+          <div ref={authRef} style={{ ...cardStyle, flex: '1 1 320px', maxWidth: '380px', boxShadow: '0 4px 24px rgba(44,42,39,.06)', padding: '22px' }}>
             <div style={{ display: 'flex', gap: '4px', background: SAND, padding: '4px', borderRadius: '10px', marginBottom: '18px' }}>
               <button type="button" onClick={() => setIsSignUp(false)} style={tabStyle(!isSignUp)}>Log in</button>
               <button type="button" onClick={() => setIsSignUp(true)} style={tabStyle(isSignUp)}>Sign up</button>
             </div>
-            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600, fontSize: '17px', marginBottom: isSignUp ? '4px' : '14px' }}>{isSignUp ? 'Create your account' : 'Welcome back'}</h3>
-            {isSignUp && <p style={{ color: MUTED, fontSize: '13px', marginBottom: '16px' }}>Set up your login to start writing comments.</p>}
+            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600, fontSize: '17px', marginBottom: '14px' }}>{isSignUp ? 'Create your account' : 'Welcome back'}</h3>
             <form onSubmit={handleAuth}>
               <label style={{ display: 'block', marginBottom: '5px', fontWeight: 600, fontSize: '13px' }}>Email</label>
-              <input className="rca-inp" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required style={{ ...inputStyle, marginBottom: '14px' }} />
+              <input ref={emailRef} className="rca-inp" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required style={{ ...inputStyle, marginBottom: '14px' }} />
               <label style={{ display: 'block', marginBottom: '5px', fontWeight: 600, fontSize: '13px' }}>Password</label>
               <input className="rca-inp" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required style={{ ...inputStyle, marginBottom: '16px' }} />
               <button className="rca-primary" type="submit" disabled={loading}
@@ -153,27 +165,29 @@ export default function Login() {
             </div>
           </div>
         </div>
+      </div>
 
-        <div style={{ maxWidth: '760px', margin: '0 auto 44px', textAlign: 'center' }}>
+      <div className="lp-section" style={{ maxWidth: '760px', margin: '0 auto', padding: '44px 20px' }}>
+        <div style={{ textAlign: 'center' }}>
           <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(20px,4vw,26px)', marginBottom: '6px' }}>View demo</h2>
           <p style={{ color: MUTED, fontSize: '15px', marginBottom: '20px' }}>Watch a quick walkthrough of how it works.</p>
-          {DEMO_SRC ? (
-            <video src={DEMO_SRC} controls playsInline preload="metadata"
-              style={{ width: '100%', aspectRatio: '16 / 9', borderRadius: '14px', border: `1px solid ${BORDER}`, background: '#000', display: 'block' }} />
-          ) : (
-            <div style={{ aspectRatio: '16 / 9', width: '100%', background: '#fff', border: `1px solid ${BORDER}`, borderRadius: '14px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: TEAL_DARK }}>
-              <div style={{ width: 60, height: 60, borderRadius: '50%', background: '#fff', border: `1px solid ${BORDER}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', color: TEAL, boxShadow: '0 2px 10px rgba(44,42,39,.1)' }}>▶</div>
-              <div style={{ marginTop: '12px', fontWeight: 600 }}>Walkthrough coming soon</div>
-              <div style={{ fontSize: '13px', color: MUTED }}>Your demo video will play here.</div>
-            </div>
-          )}
         </div>
-
-        <div style={{ textAlign: 'center', color: MUTED, fontSize: '13px', paddingBottom: '24px' }}>
-          Report Card Autopilot 🚀 — mark tracking and report card comments, on autopilot.
-        </div>
-
+        {DEMO_SRC ? (
+          <video src={DEMO_SRC} controls playsInline preload="metadata"
+            style={{ width: '100%', aspectRatio: '16 / 9', borderRadius: '14px', border: `1px solid ${BORDER}`, background: '#000', display: 'block' }} />
+        ) : (
+          <div style={{ aspectRatio: '16 / 9', width: '100%', background: '#fff', border: `1px solid ${BORDER}`, borderRadius: '14px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: TEAL_DARK }}>
+            <div style={{ width: 60, height: 60, borderRadius: '50%', background: '#fff', border: `1px solid ${BORDER}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', color: TEAL, boxShadow: '0 2px 10px rgba(44,42,39,.1)' }}>▶</div>
+            <div style={{ marginTop: '12px', fontWeight: 600 }}>Walkthrough coming soon</div>
+            <div style={{ fontSize: '13px', color: MUTED }}>Your demo video will play here.</div>
+          </div>
+        )}
       </div>
+
+      <div style={{ textAlign: 'center', color: MUTED, fontSize: '13px', padding: '0 20px 28px' }}>
+        Report Card Autopilot 🚀 — mark tracking and report card comments, on autopilot.
+      </div>
+
     </div>
   )
 }
