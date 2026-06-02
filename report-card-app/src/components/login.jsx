@@ -10,6 +10,7 @@ const INK = '#2C2A27'
 const MUTED = '#8A847B'
 const STAR = '#F4B400'
 const VIDEO_SRC = '/istockphoto-1365641837-640_adpp_is.mp4'
+const DEMO_SRC = ''  // once your walkthrough is uploaded to /public, set this to '/your-demo.mp4'
 
 export default function Login() {
   const [email, setEmail] = useState('')
@@ -112,7 +113,7 @@ export default function Login() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', alignItems: 'stretch', marginBottom: '30px' }}>
+        <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', alignItems: 'stretch', marginBottom: '40px' }}>
           <div style={{ flex: '1 1 300px', background: '#fff', border: `1px solid ${BORDER}`, borderRadius: '16px', padding: '24px' }}>
             <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: '42px', marginBottom: '16px' }}>$47<span style={{ fontSize: '18px', color: MUTED, fontWeight: 600 }}>/year</span></div>
             <Check>Unlimited classes and students</Check>
@@ -151,6 +152,21 @@ export default function Login() {
               )}
             </div>
           </div>
+        </div>
+
+        <div style={{ maxWidth: '760px', margin: '0 auto 44px', textAlign: 'center' }}>
+          <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(20px,4vw,26px)', marginBottom: '6px' }}>View demo</h2>
+          <p style={{ color: MUTED, fontSize: '15px', marginBottom: '20px' }}>Watch a quick walkthrough of how it works.</p>
+          {DEMO_SRC ? (
+            <video src={DEMO_SRC} controls playsInline preload="metadata"
+              style={{ width: '100%', aspectRatio: '16 / 9', borderRadius: '14px', border: `1px solid ${BORDER}`, background: '#000', display: 'block' }} />
+          ) : (
+            <div style={{ aspectRatio: '16 / 9', width: '100%', background: '#fff', border: `1px solid ${BORDER}`, borderRadius: '14px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: TEAL_DARK }}>
+              <div style={{ width: 60, height: 60, borderRadius: '50%', background: '#fff', border: `1px solid ${BORDER}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', color: TEAL, boxShadow: '0 2px 10px rgba(44,42,39,.1)' }}>▶</div>
+              <div style={{ marginTop: '12px', fontWeight: 600 }}>Walkthrough coming soon</div>
+              <div style={{ fontSize: '13px', color: MUTED }}>Your demo video will play here.</div>
+            </div>
+          )}
         </div>
 
         <div style={{ textAlign: 'center', color: MUTED, fontSize: '13px', paddingBottom: '24px' }}>
