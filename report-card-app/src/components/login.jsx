@@ -13,7 +13,7 @@ const INK = '#2C2A27'
 const MUTED = '#8A847B'
 const STAR = '#F4B400'
 const VIDEO_SRC = '/istockphoto-1365641837-640_adpp_is.mp4'
-const DEMO_SRC = ''  // once your walkthrough is uploaded to /public, set this to '/your-demo.mp4'
+const DEMO_SRC = '/Demo.mp4'  // once your walkthrough is uploaded to /public, set this to '/your-demo.mp4'
 
 export default function Login() {
   const [email, setEmail] = useState('')
