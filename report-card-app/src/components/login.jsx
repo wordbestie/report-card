@@ -130,7 +130,7 @@ export default function Login() {
 
       <div className="lp-section" style={{ maxWidth: '680px', margin: '0 auto', padding: '48px 20px 8px', textAlign: 'center' }}>
         <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(26px,5vw,34px)', lineHeight: 1.2, marginBottom: '14px' }}>Stop dreading your report cards.</h2>
-        <p style={{ fontSize: '18px', lineHeight: 1.6, color: MUTED, marginBottom: '34px' }}>Get them done way faster WITHOUT sacrificing quality or custom tailoring.</p>
+        <p style={{ fontSize: '18px', lineHeight: 1.6, color: MUTED, marginBottom: '46px' }}>Get them done way faster WITHOUT sacrificing quality or custom tailoring.</p>
         <div style={{ maxWidth: '580px', margin: '0 auto', textAlign: 'left' }}>
           <Check lead="Zero learning curve">it looks like the gradebook you already use</Check>
           <Check lead="Barely any setup">add a class, some marks and THAT'S IT</Check>
@@ -182,7 +182,7 @@ export default function Login() {
         </div>
       </div>
 
-      <div className="lp-section" style={{ maxWidth: '760px', margin: '0 auto', padding: '44px 20px' }}>
+      <div className="lp-section" style={{ maxWidth: '900px', margin: '0 auto', padding: '44px 20px' }}>
         <div style={{ textAlign: 'center' }}>
           <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(22px,4vw,28px)', marginBottom: '6px' }}>View demo</h2>
           <p style={{ color: MUTED, fontSize: '16px', marginBottom: '20px' }}>Watch a quick walkthrough of how it works.</p>
