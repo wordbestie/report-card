@@ -72,17 +72,10 @@ export default function Login() {
   const accentText = isSignUp ? AMBER_TEXT : TEAL
 
   const Check = ({ lead, children }) => (
-    <div style={{ display: 'flex', alignItems: 'flex-start', marginBottom: '12px' }}>
-      <span style={{ color: TEAL, fontWeight: 700, fontSize: '16px', lineHeight: 1.55, marginRight: '10px' }}>✓</span>
-      {lead ? (
-        <>
-          <span style={{ color: TEAL_DARK, fontWeight: 600, fontSize: '16px', lineHeight: 1.55, whiteSpace: 'nowrap', marginRight: '6px' }}>{lead}</span>
-          <span style={{ color: INK, fontSize: '16px', lineHeight: 1.55, marginRight: '6px' }}>—</span>
-          <span style={{ color: INK, fontSize: '16px', lineHeight: 1.55, flex: 1 }}>{children}</span>
-        </>
-      ) : (
-        <span style={{ color: INK, fontSize: '16px', lineHeight: 1.55 }}>{children}</span>
-      )}
+    <div style={{ marginBottom: '14px', fontSize: '16px', lineHeight: 1.55 }}>
+      <span style={{ color: TEAL, fontWeight: 700, marginRight: '8px' }}>✓</span>
+      {lead && <span style={{ color: TEAL_DARK, fontWeight: 600 }}>{lead} — </span>}
+      <span style={{ color: INK }}>{children}</span>
     </div>
   )
 
@@ -129,13 +122,13 @@ export default function Login() {
       </div>
 
       <div className="lp-section" style={{ maxWidth: '680px', margin: '0 auto', padding: '48px 20px 8px', textAlign: 'center' }}>
-        <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(26px,5vw,34px)', lineHeight: 1.2, marginBottom: '14px' }}>Stop dreading your report cards.</h2>
+        <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(36px,9vw,54px)', lineHeight: 1.12, marginBottom: '16px' }}>Stop dreading your report cards.</h2>
         <p style={{ fontSize: '18px', lineHeight: 1.6, color: MUTED, marginBottom: '46px' }}>Get them done way faster WITHOUT sacrificing quality or custom tailoring.</p>
         <div style={{ maxWidth: '580px', margin: '0 auto', textAlign: 'left' }}>
           <Check lead="Zero learning curve">it looks like the gradebook you already use</Check>
           <Check lead="Barely any setup">add a class, some marks and THAT'S IT</Check>
-          <Check lead="Minutes, not weekends">comments automatically load based on the marks/assignments you input</Check>
-          <Check lead="Fully customized">sensible comments in everyday language tailored to the student, the assignments and their achievements</Check>
+          <Check lead="Minutes, not weekends">comments automatically load based on the marks and assignments you input</Check>
+          <Check lead="Fully customized">sensible comments in everyday language, tailored to the student, the assignments and their achievements</Check>
         </div>
       </div>
 
