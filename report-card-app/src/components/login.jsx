@@ -141,7 +141,7 @@ export default function Login() {
         <div className="lp-section" style={{ maxWidth: '900px', margin: '0 auto', padding: '40px 20px', display: 'flex', gap: '24px', flexWrap: 'wrap', alignItems: 'stretch', justifyContent: 'center' }}>
           <div style={{ ...cardStyle, flex: '1 1 300px' }}>
             <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: '42px', marginBottom: '4px' }}>
-              <span style={{ color: SALE_RED, textDecoration: 'line-through', fontSize: '26px', fontWeight: 600, marginRight: '10px' }}>$47</span>
+              <span style={{ color: INK, textDecoration: 'line-through', textDecorationColor: SALE_RED, textDecorationThickness: '3px', fontSize: '26px', fontWeight: 600, marginRight: '10px' }}>$47</span>
               <span style={{ color: SALE_RED }}>$29</span>
               <span style={{ fontSize: '18px', color: MUTED, fontWeight: 600 }}>/year</span>
             </div>
@@ -167,88 +167,4 @@ export default function Login() {
             {isSignUp && <p style={{ color: MUTED, fontSize: '12px', marginBottom: '14px' }}>We'll email you a confirmation link to verify your address.</p>}
             <form onSubmit={handleAuth} style={{ display: 'flex', flexDirection: 'column', flex: 1, marginTop: isSignUp ? 0 : '10px' }}>
               <label style={{ display: 'block', marginBottom: '5px', fontWeight: 600, fontSize: '13px' }}>Email</label>
-              <input ref={emailRef} className="rca-inp" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required style={{ ...inputStyle, marginBottom: '14px' }} />
-              <label style={{ display: 'block', marginBottom: '5px', fontWeight: 600, fontSize: '13px' }}>Password</label>
-              <input className="rca-inp" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required style={{ ...inputStyle, marginBottom: '14px' }} />
-              {isSignUp && (
-                <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '13px', color: MUTED, marginBottom: '6px', cursor: 'pointer' }}>
-                  <input type="checkbox" checked={optIn} onChange={(e) => setOptIn(e.target.checked)} style={{ marginTop: '3px' }} />
-                  <span>Email me tips, product updates and the occasional discount.</span>
-                </label>
-              )}
-              <button className="rca-primary" type="submit" disabled={loading}
-                style={{ marginTop: 'auto', width: '100%', padding: '.85rem', background: accent, color: isSignUp ? INK : '#fff', border: 'none', borderRadius: '8px', cursor: loading ? 'default' : 'pointer', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif", opacity: loading ? 0.7 : 1 }}>
-                {loading ? 'Working…' : isSignUp ? 'Create account' : 'Log in'}
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-
-      <div className="lp-section" style={{ maxWidth: '900px', margin: '0 auto', padding: '44px 20px' }}>
-        <div style={{ textAlign: 'center' }}>
-          <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(22px,4vw,28px)', marginBottom: '6px' }}>View demo</h2>
-          <p style={{ color: MUTED, fontSize: '16px', marginBottom: '20px' }}>Watch a quick walkthrough of how it works.</p>
-        </div>
-        <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', borderRadius: '14px', overflow: 'hidden', border: `1px solid ${BORDER}`, background: '#000' }}>
-          <iframe
-            src={`https://www.youtube.com/embed/${YT_ID}`}
-            title="Report Card Autopilot demo"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 'none' }}
-          />
-        </div>
-      </div>
-
-      <div style={{ background: LIGHT_AMBER, borderTop: `1px solid ${BORDER}`, borderBottom: `1px solid ${BORDER}` }}>
-        <div className="lp-section" style={{ maxWidth: '700px', margin: '0 auto', padding: '40px 20px', textAlign: 'center' }}>
-          <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(22px,4vw,28px)', marginBottom: '8px' }}>Know a wonderful teacher? 🎁</h2>
-          <p style={{ color: INK, fontSize: '16px', lineHeight: 1.6, marginBottom: '6px' }}>Gift them a full year of Report Card Autopilot — the perfect end-of-year thank-you.</p>
-          <p style={{ color: MUTED, fontSize: '14px', marginBottom: '20px' }}>No account needed. You'll get a printable gift certificate with a unique code by email within minutes.</p>
-          <a className="rca-cta" href={GIFT_LINK} target="_blank" rel="noreferrer"
-            style={{ display: 'inline-block', padding: '0.85rem 1.8rem', background: AMBER, color: INK, borderRadius: '10px', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif", textDecoration: 'none' }}>
-            Gift a year — $29 🎁
-          </a>
-        </div>
-      </div>
-
-      <div style={{ background: TEAL_DARK }}>
-        <div className="lp-section" style={{ maxWidth: '700px', margin: '0 auto', padding: '44px 20px', textAlign: 'center', color: '#fff' }}>
-          <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(22px,4vw,28px)', marginBottom: '8px' }}>Join the list</h2>
-          <p style={{ color: 'rgba(255,255,255,.85)', fontSize: '16px', lineHeight: 1.6, marginBottom: '20px' }}>Get launch discounts and first looks at new tools that make teachers' lives easier.</p>
-          {listDone ? (
-            <div style={{ fontSize: '16px', fontWeight: 600 }}>You're on the list! 🎉</div>
-          ) : (
-            <form onSubmit={joinList} style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <input type="email" required value={listEmail} onChange={(e) => setListEmail(e.target.value)} placeholder="you@school.ca"
-                style={{ flex: '1 1 240px', maxWidth: '320px', padding: '.8rem', border: 'none', borderRadius: '8px', fontSize: '15px', fontFamily: 'inherit', color: INK }} />
-              <button type="submit" className="rca-cta"
-                style={{ padding: '.8rem 1.6rem', background: AMBER, color: INK, border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif" }}>
-                Join
-              </button>
-            </form>
-          )}
-          <div style={{ marginTop: '12px', fontSize: '12px', color: 'rgba(255,255,255,.6)' }}>No spam. Unsubscribe anytime.</div>
-        </div>
-      </div>
-
-      <div style={{ background: '#fff', borderTop: `1px solid ${BORDER}` }}>
-        <div style={{ maxWidth: '760px', margin: '0 auto', padding: '28px 20px', textAlign: 'center' }}>
-          <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600, fontSize: '16px', color: INK, marginBottom: '8px' }}>Contact us!</div>
-          <div style={{ fontSize: '14px', color: MUTED, lineHeight: 1.8 }}>
-            Email <a className="rca-a" href="mailto:rebecca@reportcardautopilot.com" style={{ color: TEAL, fontWeight: 600, textDecoration: 'none' }}>rebecca@reportcardautopilot.com</a><br />
-            Instagram <a className="rca-a" href="https://instagram.com/reportcardautopilot" target="_blank" rel="noreferrer" style={{ color: TEAL, fontWeight: 600, textDecoration: 'none' }}>@reportcardautopilot</a>
-          </div>
-          <div style={{ marginTop: '14px', fontSize: '13px' }}>
-            <a className="rca-a" href="/privacy.html" style={{ color: TEAL, fontWeight: 600, textDecoration: 'none' }}>Privacy Policy</a>
-            <span style={{ color: MUTED, margin: '0 8px' }}>·</span>
-            <a className="rca-a" href="/faq.html" style={{ color: TEAL, fontWeight: 600, textDecoration: 'none' }}>FAQ</a>
-          </div>
-          <div style={{ marginTop: '14px', fontSize: '12px', color: MUTED }}>Report Card Autopilot 🚀 — mark tracking and report card comments, on autopilot.</div>
-        </div>
-      </div>
-
-    </div>
-  )
-}
+              <input ref={em
