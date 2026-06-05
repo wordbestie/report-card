@@ -65,11 +65,6 @@ export default function Login() {
   }
 
   const scrollToAuth = () => { if (authRef.current) authRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' }) }
-  const startSignUp = () => {
-    setIsSignUp(true)
-    scrollToAuth()
-    setTimeout(() => { if (emailRef.current) emailRef.current.focus() }, 400)
-  }
 
   const accent = isSignUp ? AMBER : TEAL
   const accentText = isSignUp ? AMBER_TEXT : TEAL
@@ -139,26 +134,36 @@ export default function Login() {
 
       <div style={{ background: TEAL_TINT, borderTop: `1px solid ${BORDER}`, borderBottom: `1px solid ${BORDER}`, marginTop: '40px' }}>
         <div className="lp-section" style={{ maxWidth: '900px', margin: '0 auto', padding: '40px 20px', display: 'flex', gap: '24px', flexWrap: 'wrap', alignItems: 'stretch', justifyContent: 'center' }}>
-          <div style={{ ...cardStyle, flex: '1 1 300px' }}>
-            <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: '42px', marginBottom: '4px' }}>
-              <span style={{ color: INK, textDecoration: 'line-through', textDecorationColor: SALE_RED, textDecorationThickness: '3px', fontSize: '26px', fontWeight: 600, marginRight: '10px' }}>$47</span>
+
+          <div style={{ ...cardStyle, flex: '1 1 300px', background: LIGHT_AMBER }}>
+            <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '1.5px', color: AMBER_TEXT, marginBottom: '8px' }}>GIVE A GIFT</div>
+            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: '22px', marginBottom: '10px' }}>Know a wonderful teacher? 🎁</h3>
+            <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: '34px', marginBottom: '2px' }}>
+              <span style={{ color: INK, textDecoration: 'line-through', textDecorationColor: SALE_RED, textDecorationThickness: '3px', fontSize: '22px', fontWeight: 600, marginRight: '8px' }}>$47</span>
               <span style={{ color: SALE_RED }}>$29</span>
-              <span style={{ fontSize: '18px', color: MUTED, fontWeight: 600 }}>/year</span>
+              <span style={{ fontSize: '15px', color: MUTED, fontWeight: 600 }}> for one full year</span>
             </div>
-            <div style={{ fontSize: '13px', color: AMBER_TEXT, fontWeight: 600, marginBottom: '14px' }}>Founding teacher price — locked in for your first year.</div>
-            <Check>Unlimited classes and students</Check>
-            <Check>Fully generated comments that adapt as new marks are added</Check>
-            <Check>Works for letter grades, levels or percentages</Check>
-            <Check>Copy, CSV and PDF export</Check>
-            <Check>30-day free trial. Cancel anytime.</Check>
-            <Check>Secure login. Your data stays private.</Check>
-            <button className="rca-cta" onClick={startSignUp}
-              style={{ marginTop: 'auto', width: '100%', padding: '0.85rem', background: AMBER, color: INK, border: 'none', borderRadius: '10px', cursor: 'pointer', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif" }}>
-              Get started 🚀
-            </button>
+            <div style={{ fontSize: '12px', color: MUTED, marginBottom: '16px' }}>One-time payment — not a subscription.</div>
+            <Check>A printable gift certificate with a unique code, emailed to you within minutes</Check>
+            <Check>The teacher redeems it free — the perfect end-of-year thank-you</Check>
+            <Check>No account needed to buy</Check>
+            <a className="rca-cta" href={GIFT_LINK} target="_blank" rel="noreferrer"
+              style={{ marginTop: 'auto', display: 'block', textAlign: 'center', width: '100%', padding: '0.85rem', background: AMBER, color: INK, borderRadius: '10px', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif", textDecoration: 'none', boxSizing: 'border-box' }}>
+              Gift a year — $29 🎁
+            </a>
           </div>
 
           <div ref={authRef} style={{ ...cardStyle, flex: '1 1 320px', maxWidth: '380px', boxShadow: '0 4px 24px rgba(44,42,39,.06)', padding: '22px', background: isSignUp ? LIGHT_AMBER : '#fff' }}>
+            <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '1.5px', color: TEAL_DARK, textAlign: 'center', marginBottom: '8px' }}>FOR TEACHERS</div>
+            <div style={{ textAlign: 'center', marginBottom: '14px' }}>
+              <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: '30px' }}>
+                <span style={{ color: INK, textDecoration: 'line-through', textDecorationColor: SALE_RED, textDecorationThickness: '3px', fontSize: '19px', fontWeight: 600, marginRight: '8px' }}>$47</span>
+                <span style={{ color: SALE_RED }}>$29</span>
+                <span style={{ fontSize: '15px', color: MUTED, fontWeight: 600 }}>/year</span>
+              </div>
+              <div style={{ fontSize: '12px', color: MUTED }}>30-day free trial · Cancel anytime</div>
+              <div style={{ fontSize: '12px', color: AMBER_TEXT, fontWeight: 600 }}>Founding teacher price — locked in for your first year.</div>
+            </div>
             <div style={{ display: 'flex', gap: '4px', background: SAND, padding: '4px', borderRadius: '10px', marginBottom: '18px' }}>
               <button type="button" onClick={() => setIsSignUp(false)} style={tabStyle(!isSignUp)}>Log in</button>
               <button type="button" onClick={() => setIsSignUp(true)} style={tabStyle(isSignUp)}>Sign up</button>
@@ -181,19 +186,9 @@ export default function Login() {
                 {loading ? 'Working…' : isSignUp ? 'Create account' : 'Log in'}
               </button>
             </form>
+            <p style={{ fontSize: '11px', color: MUTED, textAlign: 'center', marginTop: '10px', marginBottom: 0 }}>Secure login. Your data stays private.</p>
           </div>
-        </div>
-      </div>
 
-      <div style={{ background: LIGHT_AMBER, borderBottom: `1px solid ${BORDER}` }}>
-        <div className="lp-section" style={{ maxWidth: '700px', margin: '0 auto', padding: '40px 20px', textAlign: 'center' }}>
-          <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(22px,4vw,28px)', marginBottom: '8px' }}>Know a wonderful teacher? 🎁</h2>
-          <p style={{ color: INK, fontSize: '16px', lineHeight: 1.6, marginBottom: '6px' }}>Gift them a full year of Report Card Autopilot — the perfect end-of-year thank-you.</p>
-          <p style={{ color: MUTED, fontSize: '14px', marginBottom: '20px' }}>No account needed. You'll get a printable gift certificate with a unique code by email within minutes.</p>
-          <a className="rca-cta" href={GIFT_LINK} target="_blank" rel="noreferrer"
-            style={{ display: 'inline-block', padding: '0.85rem 1.8rem', background: AMBER, color: INK, borderRadius: '10px', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif", textDecoration: 'none' }}>
-            Gift a year — $29 🎁
-          </a>
         </div>
       </div>
 
