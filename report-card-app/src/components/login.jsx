@@ -15,6 +15,7 @@ const STAR = '#F4B400'
 const SALE_RED = '#C0392B'
 const VIDEO_SRC = '/istockphoto-1365641837-640_adpp_is.mp4'
 const YT_ID = '0nGb56b3p2k'
+const GIFT_LINK = 'https://buy.stripe.com/test_YOUR-LINK-HERE'
 
 export default function Login() {
   const [email, setEmail] = useState('')
@@ -200,7 +201,14 @@ export default function Login() {
         </div>
       </div>
 
-      <div style={{ background: TEAL_DARK }}>
+           </div>
+      </div>
+
+      <div style={{ background: LIGHT_AMBER, ...     ← your new gift band
+          ...
+      </div>
+
+      <div style={{ background: TEAL_DARK }}>        ← the existing Join the list band <div style={{ background: TEAL_DARK }}>
         <div className="lp-section" style={{ maxWidth: '700px', margin: '0 auto', padding: '44px 20px', textAlign: 'center', color: '#fff' }}>
           <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(22px,4vw,28px)', marginBottom: '8px' }}>Join the list</h2>
           <p style={{ color: 'rgba(255,255,255,.85)', fontSize: '16px', lineHeight: 1.6, marginBottom: '20px' }}>Get launch discounts and first looks at new tools that make teachers' lives easier.</p>
