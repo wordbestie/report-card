@@ -15,7 +15,7 @@ const STAR = '#F4B400'
 const SALE_RED = '#C0392B'
 const VIDEO_SRC = '/istockphoto-1365641837-640_adpp_is.mp4'
 const YT_ID = '0nGb56b3p2k'
-const GIFT_LINK = 'https://buy.stripe.com/test_8x214p0JrcCSbvd27t8og00'
+const GIFT_LINK = 'PASTE-YOUR-PAYMENT-LINK-HERE'
 
 export default function Login() {
   const [email, setEmail] = useState('')
@@ -106,6 +106,7 @@ export default function Login() {
       <div style={{ position: 'relative', width: '100%', height: 'clamp(300px, 46vw, 520px)', overflow: 'hidden', background: TEAL_DARK }}>
         <video ref={videoRef} src={VIDEO_SRC} autoPlay muted loop playsInline preload="auto"
           style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(14,95,97,0.25)' }} />
         <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '140px', background: 'linear-gradient(180deg, rgba(14,95,97,0.7), rgba(14,95,97,0))' }} />
         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '140px', background: 'linear-gradient(0deg, rgba(14,95,97,0.7), rgba(14,95,97,0))' }} />
         <div className="lp-topbar" style={{ position: 'absolute', top: 0, left: 0, right: 0, maxWidth: '1040px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px' }}>
@@ -115,15 +116,17 @@ export default function Login() {
             Log in <span style={{ color: 'rgba(255,255,255,.65)', margin: '0 7px' }}>•</span> Sign up
           </button>
         </div>
-        <div style={{ position: 'absolute', left: 0, right: 0, bottom: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, transform: 'translateY(-50%)', padding: '0 24px', textAlign: 'center' }}>
+          <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(28px,6vw,52px)', lineHeight: 1.15, color: '#fff', textShadow: '0 2px 14px rgba(0,0,0,.4)', margin: 0 }}>Stop dreading your report cards.</h2>
+        </div>
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '0 16px' }}>
           <div style={{ fontSize: '24px', letterSpacing: '4px', color: STAR }}>★ ★ ★ ★ ★</div>
-          <div style={{ marginTop: '8px', color: '#fff', fontSize: '15px', fontWeight: 600 }}>Five-star simple.</div>
+          <div style={{ marginTop: '8px', color: '#fff', fontSize: '15px', fontWeight: 600, textAlign: 'center' }}>Teacher designed, Teacher tested, Teacher approved.</div>
         </div>
       </div>
 
       <div className="lp-section" style={{ maxWidth: '680px', margin: '0 auto', padding: '48px 20px 8px', textAlign: 'center' }}>
-        <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(36px,9vw,54px)', lineHeight: 1.12, marginBottom: '16px' }}>Stop dreading your report cards.</h2>
-        <p style={{ fontSize: '18px', lineHeight: 1.6, color: MUTED, marginBottom: '46px' }}>Get them done way faster WITHOUT sacrificing quality or custom tailoring.</p>
+        <p style={{ fontSize: '18px', lineHeight: 1.7, color: INK, marginBottom: '40px' }}>Report card season has always been an added stress for teachers—until now. Report Card Autopilot keeps track of a teacher's marking and aggregates the data to produce an overall mark and comment. The program takes what the teacher inputs and describes it in plain English, appropriate for the report card, saving the teacher hours (if not days) of work.</p>
         <div style={{ maxWidth: '580px', margin: '0 auto', textAlign: 'left' }}>
           <Check lead="Zero learning curve">it looks like the gradebook you already use</Check>
           <Check lead="Barely any setup">add a class, some marks and THAT'S IT</Check>
