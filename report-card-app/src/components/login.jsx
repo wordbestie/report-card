@@ -148,7 +148,7 @@ export default function Login() {
             <Check>The teacher redeems it free — the perfect end-of-year thank-you</Check>
             <Check>No account needed to buy</Check>
             <a className="rca-cta" href={GIFT_LINK} target="_blank" rel="noreferrer"
-              style={{ marginTop: 'auto', display: 'block', textAlign: 'center', width: '100%', padding: '0.85rem', background: AMBER, color: INK, borderRadius: '10px', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif", textDecoration: 'none', boxSizing: 'border-box' }}>
+              style={{ marginTop: 'auto', marginBottom: '24px', display: 'block', textAlign: 'center', width: '100%', padding: '0.85rem', background: AMBER, color: INK, borderRadius: '10px', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif", textDecoration: 'none', boxSizing: 'border-box' }}>
               Gift a year — $29 🎁
             </a>
           </div>
