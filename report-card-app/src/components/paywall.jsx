@@ -98,7 +98,7 @@ export default function Paywall({ user }) {
         )}
 
         <div style={{ fontWeight: 800 }}>
-          <span style={{ color: SALE_RED, textDecoration: 'line-through', fontSize: '24px', fontWeight: 600, marginRight: '10px' }}>$47</span>
+          <span style={{ color: '#2C2A27', textDecoration: 'line-through', textDecorationColor: SALE_RED, textDecorationThickness: '3px', fontSize: '24px', fontWeight: 600, marginRight: '10px' }}>$47</span>
           <span style={{ fontSize: '40px', color: SALE_RED }}>$29</span>
           <span style={{ fontSize: '16px', fontWeight: 500, color: '#8A847B' }}>/year</span>
         </div>
