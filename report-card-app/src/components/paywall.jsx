@@ -120,4 +120,38 @@ export default function Paywall({ user }) {
         </div>
 
         <form onSubmit={redeemCode}>
-          <label style
+          <label style={{ display: 'block', fontSize: '14px', fontWeight: 600, color: '#2C2A27', marginBottom: '8px' }}>
+            Have a gift or trial code? 🎁
+          </label>
+          <div style={{ display: 'flex', gap: '8px' }}>
+            <input
+              type="text"
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+              placeholder="Enter your code"
+              style={{ flex: 1, padding: '12px', border: '1px solid #E6E0D7', borderRadius: '8px', fontSize: '14px', textTransform: 'uppercase' }}
+            />
+            <button
+              type="submit"
+              disabled={working}
+              style={{ padding: '12px 18px', background: TEAL_DARK, color: 'white', border: 'none', borderRadius: '8px', fontSize: '14px', fontWeight: 600, cursor: 'pointer' }}
+            >
+              Redeem
+            </button>
+          </div>
+        </form>
+
+        {message && (
+          <p style={{ fontSize: '13px', color: AMBER_TEXT, marginTop: '14px' }}>{message}</p>
+        )}
+
+        <button
+          onClick={() => supabase.auth.signOut()}
+          style={{ marginTop: '26px', background: 'none', border: 'none', color: '#8A847B', fontSize: '13px', cursor: 'pointer', textDecoration: 'underline' }}
+        >
+          Sign out
+        </button>
+      </div>
+    </div>
+  )
+}
