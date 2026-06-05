@@ -15,7 +15,7 @@ const STAR = '#F4B400'
 const SALE_RED = '#C0392B'
 const VIDEO_SRC = '/istockphoto-1365641837-640_adpp_is.mp4'
 const YT_ID = '0nGb56b3p2k'
-const GIFT_LINK = 'PASTE-YOUR-PAYMENT-LINK-HERE'
+const GIFT_LINK = 'https://buy.stripe.com/test_8x214p0JrcCSbvd27t8og00'
 
 export default function Login() {
   const [email, setEmail] = useState('')
@@ -126,12 +126,15 @@ export default function Login() {
       </div>
 
       <div className="lp-section" style={{ maxWidth: '680px', margin: '0 auto', padding: '48px 20px 8px', textAlign: 'center' }}>
-        <p style={{ fontSize: '18px', lineHeight: 1.7, color: INK, marginBottom: '40px' }}>Report card season has always been an added stress for teachers—until now. Report Card Autopilot keeps track of a teacher's marking and aggregates the data to produce an overall mark and comment. The program takes what the teacher inputs and describes it in plain English, appropriate for the report card, saving the teacher hours (if not days) of work.</p>
+        <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(24px,5vw,34px)', lineHeight: 1.25, marginBottom: '16px' }}>Get them done way faster WITHOUT sacrificing quality or custom tailoring.</h2>
+        <p style={{ fontSize: '17px', lineHeight: 1.7, color: INK, marginBottom: '40px' }}>Report card season has always been an added stress for teachers—until now. Report Card Autopilot keeps track of a teacher's marking and aggregates the data to produce an overall mark and comment. The program takes what the teacher inputs and describes it in plain English, appropriate for the report card, saving the teacher hours (if not days) of work.</p>
         <div style={{ maxWidth: '580px', margin: '0 auto', textAlign: 'left' }}>
           <Check lead="Zero learning curve">it looks like the gradebook you already use</Check>
           <Check lead="Barely any setup">add a class, some marks and THAT'S IT</Check>
           <Check lead="Minutes, not weekends">comments automatically load based on the marks and assignments you input</Check>
           <Check lead="Fully customized">sensible comments in everyday language, tailored to the student, the assignments and their achievements</Check>
+          <Check lead="Marks your way">letter grades, levels or percentages, with unlimited classes and students</Check>
+          <Check lead="Easy export">copy comments straight in, or download as CSV or PDF</Check>
         </div>
       </div>
 
@@ -148,10 +151,10 @@ export default function Login() {
             </div>
             <div style={{ fontSize: '12px', color: MUTED, marginBottom: '16px' }}>One-time payment — not a subscription.</div>
             <Check>A printable gift certificate with a unique code, emailed to you within minutes</Check>
-            <Check>The teacher redeems it free — the perfect end-of-year thank-you</Check>
+            <Check>The teacher redeems it free — the perfect <span style={{ whiteSpace: 'nowrap' }}>end-of-year</span> thank-you</Check>
             <Check>No account needed to buy</Check>
             <a className="rca-cta" href={GIFT_LINK} target="_blank" rel="noreferrer"
-              style={{ marginTop: 'auto', marginBottom: '24px', display: 'block', textAlign: 'center', width: '100%', padding: '0.85rem', background: AMBER, color: INK, borderRadius: '10px', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif", textDecoration: 'none', boxSizing: 'border-box' }}>
+              style={{ marginTop: 'auto', marginBottom: '22px', display: 'block', textAlign: 'center', width: '100%', padding: '0.85rem', background: AMBER, color: INK, borderRadius: '10px', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif", textDecoration: 'none', boxSizing: 'border-box' }}>
               Gift a year — $29 🎁
             </a>
           </div>
@@ -164,8 +167,8 @@ export default function Login() {
                 <span style={{ color: SALE_RED }}>$29</span>
                 <span style={{ fontSize: '15px', color: MUTED, fontWeight: 600 }}>/year</span>
               </div>
-              <div style={{ fontSize: '12px', color: MUTED }}>30-day free trial · Cancel anytime</div>
               <div style={{ fontSize: '12px', color: AMBER_TEXT, fontWeight: 600 }}>Founding teacher price — locked in for your first year.</div>
+              <div style={{ fontSize: '12px', color: MUTED }}>30-day free trial · Cancel anytime</div>
             </div>
             <div style={{ display: 'flex', gap: '4px', background: SAND, padding: '4px', borderRadius: '10px', marginBottom: '18px' }}>
               <button type="button" onClick={() => setIsSignUp(false)} style={tabStyle(!isSignUp)}>Log in</button>
@@ -197,8 +200,7 @@ export default function Login() {
 
       <div className="lp-section" style={{ maxWidth: '900px', margin: '0 auto', padding: '44px 20px' }}>
         <div style={{ textAlign: 'center' }}>
-          <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(22px,4vw,28px)', marginBottom: '6px' }}>View demo</h2>
-          <p style={{ color: MUTED, fontSize: '16px', marginBottom: '20px' }}>Watch a quick walkthrough of how it works.</p>
+          <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(22px,4vw,28px)', marginBottom: '20px' }}>See how it works</h2>
         </div>
         <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', borderRadius: '14px', overflow: 'hidden', border: `1px solid ${BORDER}`, background: '#000' }}>
           <iframe
