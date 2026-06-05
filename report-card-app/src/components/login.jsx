@@ -13,7 +13,7 @@ const INK = '#2C2A27'
 const MUTED = '#8A847B'
 const STAR = '#F4B400'
 const SALE_RED = '#C0392B'
-const VIDEO_SRC = '/istockphoto-1365641837-640_adpp_is.mp4'
+const VIDEO_SRC = 'hero.mp4'
 const YT_ID = '0nGb56b3p2k'
 const GIFT_LINK = 'https://buy.stripe.com/test_8x214p0JrcCSbvd27t8og00'
 
