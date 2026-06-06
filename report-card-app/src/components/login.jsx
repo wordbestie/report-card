@@ -102,7 +102,7 @@ export default function Login() {
         }
         @media (max-width: 600px) {
           .lp-topbar { padding: 12px 16px !important; }
-          .lp-section { padding-left: 16px !important; padding-right: 16px !important; }
+          .lp-section { padding-left: 16px !important; padding-right: 16px !important; } .desktop-br { display: none; }
         }
       `}</style>
 
@@ -130,7 +130,7 @@ export default function Login() {
 
       <div className="lp-section" style={{ maxWidth: '860px', margin: '0 auto', padding: '48px 20px 8px', textAlign: 'center' }}>
         <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(22px,4vw,30px)', lineHeight: 1.25, marginBottom: '28px' }}>Get reports done way faster… WITHOUT<br className="lp-desktop-br" />sacrificing quality or custom tailoring.</h2>
-        <p style={{ fontSize: '17px', lineHeight: 1.7, color: INK, maxWidth: '680px', margin: '0 auto 40px' }}>Report card season has always been an added stress for teachers—until now. <strong style={{ fontWeight: 700 }}>Report Card Autopilot</strong> keeps track of a teacher's marking and aggregates the data to produce an overall mark and comment. The program takes what the teacher inputs and describes it in language appropriate for the report card, saving the teacher hours—if not days—of work.</p>
+        <p style={{ fontSize: '17px', lineHeight: 1.7, color: INK, maxWidth: '680px', margin: '0 auto 40px' }}>Report card season has always been an added stress for teachers—until now. <strong style={{ fontWeight: 700 }}>Report Card Autopilot</strong> keeps track of a teacher's marking and aggregates the<br className="desktop-br" />data to produce an overall mark and comment. The program takes what the<br className="desktop-br" />teacher inputs and describes it in language appropriate for the report card,<br className="desktop-br" />saving the teacher hours—if not days—of work.</p>
         <div style={{ maxWidth: '580px', margin: '0 auto', textAlign: 'left' }}>
           <Check lead="Zero learning curve">it looks like the gradebook you already use</Check>
           <Check lead="Barely any setup">add a class, some marks and THAT'S IT</Check>
