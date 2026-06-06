@@ -368,7 +368,7 @@ export default function Spreadsheet({ classId, user }) {
             </button>
             {showExportMenu && (
               <div style={{ position: 'absolute', right: 0, top: 'calc(100% + 4px)', background: 'white', border: `1px solid ${BORDER}`, borderRadius: '8px', boxShadow: '0 4px 16px rgba(44,42,39,0.12)', zIndex: 50, minWidth: '210px', overflow: 'hidden' }}>
-                <button className="rca-exportitem" style={exportItemStyle} onClick={copyComments}>Copy comments</button>
+                <button className="rca-exportitem" style={exportItemStyle} onClick={copyComments}>Copy all comments</button>
                 <button className="rca-exportitem" style={exportItemStyle} onClick={downloadCSV}>Download as CSV (Excel)</button>
                 <button className="rca-exportitem" style={{ ...exportItemStyle, borderBottom: 'none' }} onClick={printSheet}>Print / Save as PDF</button>
               </div>
