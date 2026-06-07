@@ -155,7 +155,7 @@ export default function Login() {
               <span style={{ fontSize: '15px', color: MUTED, fontWeight: 600 }}> for one full year</span>
             </div>
             <div style={{ fontSize: '12px', color: MUTED, marginBottom: '16px' }}>One-time payment — not a subscription</div>
-            <Check>A printable gift certificate with a unique code<span style={{ whiteSpace: 'nowrap' }}>will be emailed to you within minutes</Check>
+            <Check>A printable gift certificate with a unique code<span style={{ whiteSpace: 'nowrap' }}>will be </span>emailed to you within minutes</Check>
             <Check>The teacher redeems it free — the perfect <span style={{ whiteSpace: 'nowrap' }}>end-of-year</span> thank-you</Check>
             <Check>No account needed to buy</Check>
             <a className="rca-cta" href={GIFT_LINK} target="_blank" rel="noreferrer"
