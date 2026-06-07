@@ -77,7 +77,7 @@ export default function Login() {
       <span style={{ flex: 1 }}>
         {lead && <span style={{ color: TEAL_DARK, fontWeight: 600 }}>{lead} — </span>}
         <span style={{ color: INK }}>{children}</span>
-      </span>un
+      </span>
     </div>
   )
 
