@@ -126,20 +126,20 @@ export default function Login() {
         </div>
         <div style={{ position: 'absolute', left: 0, right: 0, bottom: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '0 16px' }}>
           <div style={{ fontSize: '24px', letterSpacing: '4px', color: STAR }}>★ ★ ★ ★ ★</div>
-          <div style={{ marginTop: '8px', color: '#fff', fontSize: '15px', fontWeight: 600, textAlign: 'center' }}>Teacher designed, Teacher tested, Teacher approved.</div>
+          <div style={{ marginTop: '8px', color: '#fff', fontSize: '15px', fontWeight: 600, textAlign: 'center' }}>Teacher designed. Teacher tested. Teacher approved.</div>
         </div>
       </div>
 
       <div className="lp-section" style={{ maxWidth: '780px', margin: '0 auto', padding: '48px 20px 8px', textAlign: 'center' }}>
-        <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(24px,5vw,32px)', lineHeight: 1.25, marginBottom: '36px' }}>Reports done AUTOMATICALLY…&nbsp;WITHOUT sacrificing quality or custom tailoring.</h2>
-        <p style={{ fontSize: '17px', lineHeight: 1.7, color: INK, marginBottom: '40px', background: TEAL_TINT, border: '1px solid #BFDCDB', borderRadius: '14px', padding: '22px 26px' }}>Report card season has always been an added stress for teachers—until now. <br className="desktop-br" /><strong>Report Card Autopilot</strong> keeps track of a teacher's marking and aggregates the<br className="desktop-br" />data to produce an overall mark and comment. The program takes what the<br className="desktop-br" />teacher inputs and describes it in language appropriate for the report card,<br className="desktop-br" />saving the teacher hours—if not days—of work.</p>
+        <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(24px,5vw,32px)', lineHeight: 1.25, marginBottom: '48px' }}>Reports ready AUTOMATICALLY…&nbsp;WITHOUT sacrificing quality or custom tailoring.</h2>
+        <p style={{ fontSize: '17px', lineHeight: 1.7, color: INK, marginBottom: '40px', background: TEAL_TINT, border: '1px solid #BFDCDB', borderRadius: '14px', padding: '22px 26px' }}>Report card season has always been an added stress for teachers—until now. <br className="desktop-br" /><strong>Report Card Autopilot</strong> 🚀 keeps track of a teacher's marking and aggregates the<br className="desktop-br" />data to produce an overall mark and comment. The program takes what the<br className="desktop-br" />teacher inputs and describes it in language appropriate for the report card,<br className="desktop-br" />saving the teacher hours—if not days—of work.</p>
         <div style={{ maxWidth: '580px', margin: '0 auto', textAlign: 'left' }}>
-          <Check lead="Zero learning curve">it looks like the gradebook you already use</Check>
+          <Check lead="Zero learning curve">it looks like the gradebook teachers already use</Check>
           <Check lead="Barely any setup">add a class, some marks and THAT'S IT</Check>
-          <Check lead="Minutes, not weekends">comments automatically load based on the marks and assignments you input</Check>
-          <Check lead="Fully customized">sensible comments in everyday language, tailored to the student, the assignments and their achievements</Check>
+          <Check lead="Minutes, not weekends">comments automatically load based on the marks and assignments inputted</Check>
+          <Check lead="Fully customized">sensible comments in everyday language, tailored to each student, the assignments and their achievements</Check>
           <Check lead="Marks your way">letter grades, levels or percentages, with unlimited classes and students</Check>
-          <Check lead="Easy export">copy comments straight in, or download as CSV or PDF</Check>
+          <Check lead="Easy export">copy comments one by one, or download as CSV or PDF</Check>
         </div>
       </div>
 
@@ -154,8 +154,8 @@ export default function Login() {
               <span style={{ color: SALE_RED }}>$29</span>
               <span style={{ fontSize: '15px', color: MUTED, fontWeight: 600 }}> for one full year</span>
             </div>
-            <div style={{ fontSize: '12px', color: MUTED, marginBottom: '16px' }}>One-time payment — not a subscription.</div>
-            <Check>A printable gift certificate with a unique code, emailed to you within minutes</Check>
+            <div style={{ fontSize: '12px', color: MUTED, marginBottom: '16px' }}>One-time payment — not a subscription</div>
+            <Check>A printable gift certificate with a unique code<span style={{ whiteSpace: 'nowrap' }}>will be emailed to you within minutes</Check>
             <Check>The teacher redeems it free — the perfect <span style={{ whiteSpace: 'nowrap' }}>end-of-year</span> thank-you</Check>
             <Check>No account needed to buy</Check>
             <a className="rca-cta" href={GIFT_LINK} target="_blank" rel="noreferrer"
@@ -172,8 +172,8 @@ export default function Login() {
                 <span style={{ color: SALE_RED }}>$29</span>
                 <span style={{ fontSize: '15px', color: MUTED, fontWeight: 600 }}>/year</span>
               </div>
-              <div style={{ fontSize: '12px', color: SALE_RED, fontWeight: 600, marginTop: '2px', marginBottom: '8px' }}>Founding teacher price — locked in for your first year.</div>
-              <div style={{ fontSize: '12px', color: MUTED }}>30-day free trial · 1 yr auto-renewing subscription <br />Cancel anytime</div>
+              <div style={{ fontSize: '12px', color: SALE_RED, fontWeight: 600, marginTop: '2px', marginBottom: '8px' }}>Founding teacher price — locked in for your first year</div>
+              <div style={{ fontSize: '12px', color: MUTED }}>30-day free trial · 1 yr auto-renewing subscription <br />· Cancel anytime ·</div>
             </div>
             <div style={{ display: 'flex', gap: '4px', background: SAND, padding: '4px', borderRadius: '10px', marginBottom: '18px' }}>
               <button type="button" onClick={() => setIsSignUp(false)} style={tabStyle(!isSignUp)}>Log in</button>
