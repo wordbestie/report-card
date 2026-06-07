@@ -173,7 +173,7 @@ export default function Login() {
                 <span style={{ fontSize: '15px', color: MUTED, fontWeight: 600 }}>/year</span>
               </div>
               <div style={{ fontSize: '12px', color: SALE_RED, fontWeight: 600, marginTop: '2px', marginBottom: '8px' }}>Founding teacher price — locked in for your first year.</div>
-              <div style={{ fontSize: '12px', color: MUTED }}>30-day free trial · 1 yr auto-renewing subscription · Cancel anytime</div>
+              <div style={{ fontSize: '12px', color: MUTED }}>30-day free trial · 1 yr auto-renewing subscription <br />Cancel anytime</div>
             </div>
             <div style={{ display: 'flex', gap: '4px', background: SAND, padding: '4px', borderRadius: '10px', marginBottom: '18px' }}>
               <button type="button" onClick={() => setIsSignUp(false)} style={tabStyle(!isSignUp)}>Log in</button>
