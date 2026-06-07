@@ -135,7 +135,7 @@ export default function Login() {
         <p style={{ fontSize: '17px', lineHeight: 1.7, color: INK, marginBottom: '40px', background: TEAL_TINT, border: '1px solid #BFDCDB', borderRadius: '14px', padding: '22px 26px' }}>Report card season has always been an added stress for teachers—until now. <br className="desktop-br" /><strong>Report Card Autopilot</strong> 🚀 keeps track of a teacher's marking and aggregates the<br className="desktop-br" />data to produce an overall mark and comment. The program takes what the<br className="desktop-br" />teacher inputs and describes it in language appropriate for the report card,<br className="desktop-br" />saving the teacher hours—if not days—of work.</p>
         <div style={{ maxWidth: '580px', margin: '0 auto', textAlign: 'left' }}>
           <Check lead="Zero learning curve">it looks like the gradebook teachers already use</Check>
-          <Check lead="Barely any setup">add a class, marks and assignments AND THAT'S IT</Check>
+          <Check lead="Barely any setup">add a class, marks and assignments, AND THAT'S IT</Check>
           <Check lead="Minutes, not weekends">comments automatically load based on the marks and assignments inputted</Check>
           <Check lead="Fully customized">sensible comments in everyday language, tailored to each student, the assignments and their achievements</Check>
           <Check lead="Marks your way">letter grades, levels or percentages, with unlimited classes and students</Check>
