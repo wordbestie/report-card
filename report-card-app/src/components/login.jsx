@@ -131,7 +131,7 @@ export default function Login() {
       </div>
 
       <div className="lp-section" style={{ maxWidth: '780px', margin: '0 auto', padding: '48px 20px 8px', textAlign: 'center' }}>
-        <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(24px,5vw,32px)', lineHeight: 1.25, marginBottom: '36px' }}>Get reports done way faster…&nbsp;WITHOUT sacrificing quality or custom tailoring.</h2>
+        <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(24px,5vw,32px)', lineHeight: 1.25, marginBottom: '36px' }}>Reports done AUTOMATICALLY…&nbsp;WITHOUT sacrificing quality or custom tailoring.</h2>
         <p style={{ fontSize: '17px', lineHeight: 1.7, color: INK, marginBottom: '40px', background: TEAL_TINT, border: '1px solid #BFDCDB', borderRadius: '14px', padding: '22px 26px' }}>Report card season has always been an added stress for teachers—until now. <br className="desktop-br" /><strong>Report Card Autopilot</strong> keeps track of a teacher's marking and aggregates the<br className="desktop-br" />data to produce an overall mark and comment. The program takes what the<br className="desktop-br" />teacher inputs and describes it in language appropriate for the report card,<br className="desktop-br" />saving the teacher hours—if not days—of work.</p>
         <div style={{ maxWidth: '580px', margin: '0 auto', textAlign: 'left' }}>
           <Check lead="Zero learning curve">it looks like the gradebook you already use</Check>
