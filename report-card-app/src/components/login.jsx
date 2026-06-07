@@ -13,7 +13,7 @@ const INK = '#2C2A27'
 const MUTED = '#8A847B'
 const STAR = '#F4B400'
 const SALE_RED = '#C0392B'
-const VIDEO_SRC = 'hero.mp4'
+const VIDEO_SRC = '/istockphoto-1365641837-640_adpp_is.mp4'
 const YT_ID = '0nGb56b3p2k'
 const GIFT_LINK = 'https://buy.stripe.com/test_8x214p0JrcCSbvd27t8og00'
 
@@ -28,6 +28,7 @@ export default function Login() {
   const authRef = useRef(null)
   const emailRef = useRef(null)
   const videoRef = useRef(null)
+  const demoRef = useRef(null)
 
   useEffect(() => {
     if (videoRef.current) {
@@ -65,6 +66,7 @@ export default function Login() {
   }
 
   const scrollToAuth = () => { if (authRef.current) authRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' }) }
+  const scrollToDemo = () => { if (demoRef.current) demoRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
 
   const accent = isSignUp ? AMBER : TEAL
   const accentText = isSignUp ? AMBER_TEXT : TEAL
@@ -87,6 +89,7 @@ export default function Login() {
 
   const inputStyle = { width: '100%', padding: '.7rem', border: `1px solid ${BORDER}`, borderRadius: '8px', fontSize: '14px', fontFamily: 'inherit', color: INK, background: '#fff', boxSizing: 'border-box' }
   const cardStyle = { background: '#fff', border: `1px solid ${BORDER}`, borderRadius: '16px', padding: '24px', display: 'flex', flexDirection: 'column' }
+  const pillStyle = { border: '1px solid rgba(255,255,255,.8)', color: '#fff', background: 'rgba(255,255,255,.14)', padding: '8px 18px', borderRadius: '999px', cursor: 'pointer', fontWeight: 600, fontSize: '14px', fontFamily: 'inherit', whiteSpace: 'nowrap' }
 
   return (
     <div style={{ background: SAND, color: INK }}>
@@ -97,9 +100,6 @@ export default function Login() {
         .rca-pill:hover { background:rgba(255,255,255,.24); }
         .rca-a:hover { text-decoration:underline; }
         .lp-brand { font-size: clamp(18px, 5vw, 26px); }
-        @media (max-width: 700px) {
-          .lp-desktop-br { display: none; }
-        }
         @media (max-width: 600px) {
           .lp-topbar { padding: 12px 16px !important; }
           .lp-section { padding-left: 16px !important; padding-right: 16px !important; } .desktop-br { display: none; }
@@ -114,10 +114,12 @@ export default function Login() {
         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '140px', background: 'linear-gradient(0deg, rgba(14,95,97,0.7), rgba(14,95,97,0))' }} />
         <div className="lp-topbar" style={{ position: 'absolute', top: 0, left: 0, right: 0, maxWidth: '1040px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px' }}>
           <span className="lp-brand" style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, color: '#fff' }}>Report Card Autopilot 🚀</span>
-          <button className="rca-pill" onClick={scrollToAuth}
-            style={{ border: '1px solid rgba(255,255,255,.8)', color: '#fff', background: 'rgba(255,255,255,.14)', padding: '8px 18px', borderRadius: '999px', cursor: 'pointer', fontWeight: 600, fontSize: '14px', fontFamily: 'inherit', whiteSpace: 'nowrap' }}>
-            Log in <span style={{ color: 'rgba(255,255,255,.65)', margin: '0 7px' }}>•</span> Sign up
-          </button>
+          <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+            <button className="rca-pill" onClick={scrollToDemo} style={pillStyle}>View demo</button>
+            <button className="rca-pill" onClick={scrollToAuth} style={pillStyle}>
+              Log in <span style={{ color: 'rgba(255,255,255,.65)', margin: '0 7px' }}>•</span> Sign up
+            </button>
+          </div>
         </div>
         <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, transform: 'translateY(-50%)', padding: '0 24px', textAlign: 'center' }}>
           <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(28px,6vw,52px)', lineHeight: 1.15, color: '#fff', textShadow: '0 2px 14px rgba(0,0,0,.4)', margin: 0 }}>Stop dreading your report cards.</h2>
@@ -128,16 +130,16 @@ export default function Login() {
         </div>
       </div>
 
-      <div className="lp-section" style={{ maxWidth: '860px', margin: '0 auto', padding: '48px 20px 8px', textAlign: 'center' }}>
-        <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(22px,4vw,30px)', lineHeight: 1.25, marginBottom: '28px' }}>Get reports done way faster… WITHOUT<br className="lp-desktop-br" />sacrificing quality or custom tailoring.</h2>
-        <p style={{ fontSize: '17px', lineHeight: 1.7, color: INK, maxWidth: '680px', margin: '0 auto 40px' }}>Report card season has always been an added stress for teachers—until now. <strong style={{ fontWeight: 700 }}>Report Card Autopilot</strong> keeps track of a teacher's marking and aggregates the<br className="desktop-br" />data to produce an overall mark and comment. The program takes what the<br className="desktop-br" />teacher inputs and describes it in language appropriate for the report card,<br className="desktop-br" />saving the teacher hours—if not days—of work.</p>
+      <div className="lp-section" style={{ maxWidth: '780px', margin: '0 auto', padding: '48px 20px 8px', textAlign: 'center' }}>
+        <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(24px,5vw,32px)', lineHeight: 1.25, marginBottom: '28px' }}>Get reports done way faster…&nbsp;WITHOUT sacrificing quality or custom tailoring.</h2>
+        <p style={{ fontSize: '17px', lineHeight: 1.7, color: INK, marginBottom: '40px' }}>Report card season has always been an added stress for teachers—until now. <strong>Report Card Autopilot</strong> keeps track of a teacher's marking and aggregates the<br className="desktop-br" />data to produce an overall mark and comment. The program takes what the<br className="desktop-br" />teacher inputs and describes it in language appropriate for the report card,<br className="desktop-br" />saving the teacher hours—if not days—of work.</p>
         <div style={{ maxWidth: '580px', margin: '0 auto', textAlign: 'left' }}>
           <Check lead="Zero learning curve">it looks like the gradebook you already use</Check>
           <Check lead="Barely any setup">add a class, some marks and THAT'S IT</Check>
           <Check lead="Minutes, not weekends">comments automatically load based on the marks and assignments you input</Check>
           <Check lead="Fully customized">sensible comments in everyday language, tailored to the student, the assignments and their achievements</Check>
           <Check lead="Marks your way">letter grades, levels or percentages, with unlimited classes and students</Check>
-          <Check lead="Easy export">copy comments one by one, or download as CSV or PDF</Check>
+          <Check lead="Easy export">copy comments straight in, or download as CSV or PDF</Check>
         </div>
       </div>
 
@@ -201,7 +203,7 @@ export default function Login() {
         </div>
       </div>
 
-      <div className="lp-section" style={{ maxWidth: '900px', margin: '0 auto', padding: '44px 20px' }}>
+      <div ref={demoRef} className="lp-section" style={{ maxWidth: '900px', margin: '0 auto', padding: '44px 20px' }}>
         <div style={{ textAlign: 'center' }}>
           <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(22px,4vw,28px)', marginBottom: '20px' }}>See how it works</h2>
         </div>
