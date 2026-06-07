@@ -26,7 +26,7 @@ exports.handler = async (event) => {
     const buyerEmail = (session.customer_details && session.customer_details.email) || session.customer_email
     if (!buyerEmail) throw new Error('No buyer email on session')
 
-    const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY)
+    const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY); try { await supabase.from('subscribers').upsert({ email: buyerEmail, marketing_opt_in: false, source: 'gift-buyer' }, { onConflict: 'email', ignoreDuplicates: true }) } catch (_) {}
 
     // Mint a fresh single-use 365-day code (retry once in the unlikely event of a clash)
     let code = makeGiftCode()
