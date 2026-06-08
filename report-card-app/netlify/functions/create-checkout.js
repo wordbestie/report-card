@@ -21,7 +21,7 @@ exports.handler = async (event) => {
       customer_email: email,
       line_items: [{ price: process.env.STRIPE_PRICE_ID, quantity: 1 }],
       subscription_data: {
-        trial_period_days: 3,
+        trial_period_days: 30,
         metadata: { supabase_user_id: userId }
       },
       metadata: { supabase_user_id: userId },
