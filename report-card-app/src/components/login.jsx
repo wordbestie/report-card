@@ -132,7 +132,7 @@ export default function Login() {
 
       <div className="lp-section" style={{ maxWidth: '780px', margin: '0 auto', padding: '48px 20px 8px', textAlign: 'center' }}>
         <h2 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: 'clamp(24px,5vw,32px)', lineHeight: 1.25, marginBottom: '48px' }}>Reports ready AUTOMATICALLY…&nbsp;WITHOUT sacrificing quality or custom tailoring.</h2>
-        <p style={{ fontSize: '17px', lineHeight: 1.7, color: INK, marginBottom: '40px', background: TEAL_TINT, border: '1px solid #BFDCDB', borderRadius: '14px', padding: '22px 26px' }}>Report card season has always been an added stress for teachers—until now. <br className="desktop-br" /><strong>Report Card Autopilot</strong> 🚀 keeps track of a teacher's marking and aggregates the<br className="desktop-br" />data to produce an overall mark and comment. The program takes what the<br className="desktop-br" />teacher inputs and describes it in language appropriate for the report card,<br className="desktop-br" />saving the teacher hours—if not days—of work.</p>
+        <p style={{ fontSize: '17px', lineHeight: 1.7, color: INK, marginBottom: '40px', background: TEAL_TINT, border: '1px solid #BFDCDB', borderRadius: '14px', padding: '22px 26px' }}>Report card season has always been an added stress for teachers—until now. <br className="desktop-br" /><br className="desktop-br" /><strong>Report Card Autopilot</strong> 🚀 keeps track of a teacher's marking and aggregates the<br className="desktop-br" />data to produce an overall mark and comment. The program takes what the<br className="desktop-br" />teacher inputs and describes it in language appropriate for the report card,<br className="desktop-br" />saving the teacher hours—if not days—of work.</p>
         <div style={{ maxWidth: '580px', margin: '0 auto', textAlign: 'left' }}>
           <Check lead="Zero learning curve">it looks like the gradebook teachers already use</Check>
           <Check lead="Barely any setup">add a class, marks and assignments, AND THAT'S IT</Check>
@@ -159,7 +159,7 @@ export default function Login() {
             <Check>The teacher redeems it free — the perfect <span style={{ whiteSpace: 'nowrap' }}>end-of-year</span> thank-you</Check>
             <Check>No account needed to buy</Check>
             <a className="rca-cta" href={GIFT_LINK} target="_blank" rel="noreferrer"
-              style={{ marginTop: 'auto', marginBottom: '22px', display: 'block', textAlign: 'center', width: '100%', padding: '0.85rem', background: AMBER, color: INK, borderRadius: '10px', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif", textDecoration: 'none', boxSizing: 'border-box' }}>
+              style={{ marginTop: 'auto', marginBottom: '20px', display: 'block', textAlign: 'center', width: '100%', padding: '0.85rem', background: AMBER, color: INK, borderRadius: '10px', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif", textDecoration: 'none', boxSizing: 'border-box' }}>
               Gift a year — $29 CAD 🎁
             </a>
           </div>
