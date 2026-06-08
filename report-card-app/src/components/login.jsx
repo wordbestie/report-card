@@ -152,7 +152,7 @@ export default function Login() {
             <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: '34px', marginBottom: '2px' }}>
               <span style={{ color: INK, textDecoration: 'line-through', textDecorationColor: SALE_RED, textDecorationThickness: '3px', fontSize: '22px', fontWeight: 600, marginRight: '8px' }}>$47</span>
               <span style={{ color: SALE_RED }}>$29</span>
-              <span style={{ fontSize: '15px', color: MUTED, fontWeight: 600 }}> for one full year</span>
+              <span style={{ fontSize: '15px', color: MUTED, fontWeight: 600 }}> CAD for one full year</span>
             </div>
             <div style={{ fontSize: '12px', color: MUTED, marginBottom: '16px' }}>One-time payment — not a subscription</div>
             <Check>A printable gift certificate with a unique code<span style={{ whiteSpace: 'nowrap' }}> will be </span>emailed to you within minutes</Check>
@@ -160,7 +160,7 @@ export default function Login() {
             <Check>No account needed to buy</Check>
             <a className="rca-cta" href={GIFT_LINK} target="_blank" rel="noreferrer"
               style={{ marginTop: 'auto', marginBottom: '22px', display: 'block', textAlign: 'center', width: '100%', padding: '0.85rem', background: AMBER, color: INK, borderRadius: '10px', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif", textDecoration: 'none', boxSizing: 'border-box' }}>
-              Gift a year — $29 🎁
+              Gift a year — $29 CAD 🎁
             </a>
           </div>
 
@@ -170,7 +170,7 @@ export default function Login() {
               <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: '30px' }}>
                 <span style={{ color: INK, textDecoration: 'line-through', textDecorationColor: SALE_RED, textDecorationThickness: '3px', fontSize: '19px', fontWeight: 600, marginRight: '8px' }}>$47</span>
                 <span style={{ color: SALE_RED }}>$29</span>
-                <span style={{ fontSize: '15px', color: MUTED, fontWeight: 600 }}>/year</span>
+                <span style={{ fontSize: '15px', color: MUTED, fontWeight: 600 }}> CAD/year</span>
               </div>
               <div style={{ fontSize: '12px', color: SALE_RED, fontWeight: 600, marginTop: '2px', marginBottom: '8px' }}>Founding teacher price — locked in for your first year</div>
               <div style={{ fontSize: '12px', color: MUTED }}>30-day free trial · 1 yr auto-renewing subscription <br />· Cancel anytime ·</div>
