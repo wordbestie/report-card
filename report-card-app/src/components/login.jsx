@@ -15,7 +15,7 @@ const STAR = '#F4B400'
 const SALE_RED = '#C0392B'
 const VIDEO_SRC = 'istockphoto-2219806645-640_adpp_is.mp4'
 const YT_ID = '0nGb56b3p2k'
-const GIFT_LINK = 'https://buy.stripe.com/test_8x214p0JrcCSbvd27t8og00'
+const GIFT_LINK = 'https://buy.stripe.com/6oU9AM9M35h94tIgUm08g01'
 
 export default function Login() {
   const [email, setEmail] = useState('')
