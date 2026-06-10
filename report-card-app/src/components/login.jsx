@@ -113,7 +113,7 @@ export default function Login() {
         <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '140px', background: 'linear-gradient(180deg, rgba(14,95,97,0.7), rgba(14,95,97,0))' }} />
         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '140px', background: 'linear-gradient(0deg, rgba(14,95,97,0.7), rgba(14,95,97,0))' }} />
         <div className="lp-topbar" style={{ position: 'absolute', top: 0, left: 0, right: 0, maxWidth: '1040px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px' }}>
-          <img src="/reportcard-autopilot-logo.png" alt="Report Card Autopilot" style={{ height: 'clamp(36px, 8vw, 56px)', width: 'auto', display: 'block' }} />
+          <img src="/reportcard-autopilot-logo.png" alt="Report Card Autopilot" style={{ height: 'clamp(52px, 12vw, 84px)', width: 'auto', display: 'block' }} />
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             <button className="rca-pill" onClick={scrollToDemo} style={pillStyle}>View demo</button>
             <button className="rca-pill" onClick={scrollToAuth} style={pillStyle}>
