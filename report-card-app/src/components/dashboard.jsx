@@ -128,7 +128,7 @@ export default function Dashboard({ user }) {
       `}</style>
 
       <div style={{ background: 'white', padding: '1rem 1.25rem', borderBottom: `1px solid ${BORDER}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <img src="/reportcard-autopilot-logo-dark.png" alt="Report Card Autopilot" style={{ height: 'clamp(44px, 9vw, 64px)', width: 'auto', display: 'block' }} />
+        <img src="/reportcard-autopilot-logo-dark.png" alt="Report Card Autopilot" style={{ height: 'clamp(44px, 9vw, 80px)', width: 'auto', display: 'block' }} />
         <button className="rca-signout"
           onClick={() => supabase.auth.signOut()}
           style={{ padding: '0.5rem 1rem', background: 'white', border: `1px solid ${BORDER}`, borderRadius: '8px', cursor: 'pointer', color: INK, fontSize: '14px', fontFamily: 'inherit' }}>
