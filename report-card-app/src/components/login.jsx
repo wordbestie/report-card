@@ -14,7 +14,7 @@ const MUTED = '#8A847B'
 const STAR = '#F4B400'
 const SALE_RED = '#C0392B'
 const VIDEO_SRC = 'hero.mp4'
-const YT_ID = 'j3BKvmGhlgk'
+const YT_ID = 'Uq2TdJQElz4'
 const GIFT_LINK = 'https://buy.stripe.com/6oU9AM9M35h94tIgUm08g01'
 
 export default function Login() {
