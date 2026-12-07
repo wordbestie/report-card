@@ -1,6 +1,6 @@
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY)
 const { createClient } = require('@supabase/supabase-js')
-const { buildCertificatePdf, makeGiftCode } = require('./lib/certificate')
+const { buildCertificatePdf, makeGiftCode } = require('./lib/certificate.cjs')
 
 exports.handler = async (event) => {
   const sig = event.headers['stripe-signature']

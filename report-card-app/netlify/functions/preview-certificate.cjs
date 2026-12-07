@@ -1,4 +1,4 @@
-const { buildCertificatePdf } = require('./lib/certificate')
+const { buildCertificatePdf } = require('./lib/certificate.cjs')
 
 exports.handler = async (event) => {
   try {
