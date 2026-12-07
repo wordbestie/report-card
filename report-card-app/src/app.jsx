@@ -4,6 +4,10 @@ import Login from './components/login'
 import Dashboard from './components/dashboard'
 import Paywall from './components/paywall'
 
+// Inaugural year: everyone who signs up gets in free.
+// To bring the paywall back later, change true to false.
+const FREE_INAUGURAL_YEAR = true
+
 export default function App() {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -45,6 +49,7 @@ export default function App() {
 
   if (loading) return <div style={{ padding: '2rem', textAlign: 'center' }}>Loading...</div>
   if (!user) return <Login />
+  if (FREE_INAUGURAL_YEAR) return <Dashboard user={user} />
   if (access === 'checking') return <div style={{ padding: '2rem', textAlign: 'center' }}>Loading...</div>
   if (access === 'blocked') return <Paywall user={user} />
   return <Dashboard user={user} />

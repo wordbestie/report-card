@@ -15,7 +15,6 @@ const STAR = '#F4B400'
 const SALE_RED = '#C0392B'
 const VIDEO_SRC = 'hero.mp4'
 const YT_ID = 'Uq2TdJQElz4'
-const GIFT_LINK = 'https://buy.stripe.com/6oU9AM9M35h94tIgUm08g01'
 
 export default function Login() {
   const [email, setEmail] = useState('')
@@ -146,34 +145,12 @@ export default function Login() {
       <div style={{ background: TEAL_TINT, borderTop: `1px solid ${BORDER}`, borderBottom: `1px solid ${BORDER}`, marginTop: '40px' }}>
         <div className="lp-section" style={{ maxWidth: '900px', margin: '0 auto', padding: '40px 20px', display: 'flex', gap: '24px', flexWrap: 'wrap', alignItems: 'stretch', justifyContent: 'center' }}>
 
-          <div style={{ ...cardStyle, flex: '1 1 300px', background: LIGHT_AMBER }}>
-            <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '1.5px', color: AMBER_TEXT, marginBottom: '8px' }}>GIVE A GIFT</div>
-            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: '22px', marginBottom: '10px' }}>Know a wonderful teacher? 🎁</h3>
-            <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: '34px', marginBottom: '2px' }}>
-              <span style={{ color: INK, textDecoration: 'line-through', textDecorationColor: SALE_RED, textDecorationThickness: '3px', fontSize: '22px', fontWeight: 600, marginRight: '8px' }}>$47</span>
-              <span style={{ color: SALE_RED }}>$29</span>
-              <span style={{ fontSize: '15px', color: MUTED, fontWeight: 600 }}> CAD for one full year</span>
-            </div>
-            <div style={{ fontSize: '12px', color: MUTED, marginBottom: '16px' }}>One-time payment — not a subscription</div>
-            <Check>A printable gift certificate with a unique code<span style={{ whiteSpace: 'nowrap' }}> will be </span>emailed to you within minutes</Check>
-            <Check>The teacher redeems it free — the perfect <span style={{ whiteSpace: 'nowrap' }}>end-of-year</span> thank-you</Check>
-            <Check>No account needed to buy</Check>
-            <a className="rca-cta" href={GIFT_LINK} target="_blank" rel="noreferrer"
-              style={{ marginTop: 'auto', marginBottom: '20px', display: 'block', textAlign: 'center', width: '100%', padding: '0.85rem', background: AMBER, color: INK, borderRadius: '10px', fontWeight: 600, fontSize: '15px', fontFamily: "'Poppins', sans-serif", textDecoration: 'none', boxSizing: 'border-box' }}>
-              Gift a year — $29 CAD 🎁
-            </a>
-          </div>
-
           <div ref={authRef} style={{ ...cardStyle, flex: '1 1 320px', maxWidth: '380px', boxShadow: '0 4px 24px rgba(44,42,39,.06)', padding: '22px', background: isSignUp ? LIGHT_AMBER : '#fff' }}>
             <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '1.5px', color: TEAL_DARK, textAlign: 'center', marginBottom: '8px' }}>FOR TEACHERS</div>
             <div style={{ textAlign: 'center', marginBottom: '14px' }}>
-              <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: '30px' }}>
-                <span style={{ color: INK, textDecoration: 'line-through', textDecorationColor: SALE_RED, textDecorationThickness: '3px', fontSize: '19px', fontWeight: 600, marginRight: '8px' }}>$47</span>
-                <span style={{ color: SALE_RED }}>$29</span>
-                <span style={{ fontSize: '15px', color: MUTED, fontWeight: 600 }}> CAD/year</span>
-              </div>
-              <div style={{ fontSize: '12px', color: SALE_RED, fontWeight: 600, marginTop: '2px', marginBottom: '8px' }}>Founding teacher price — locked in for your first year</div>
-              <div style={{ fontSize: '12px', color: MUTED }}>30-day free trial · 1 yr auto-renewing subscription <br />· Cancel anytime ·</div>
+              <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: '34px', color: TEAL }}>FREE 🎉</div>
+              <div style={{ fontSize: '13px', color: TEAL_DARK, fontWeight: 600, marginTop: '2px', marginBottom: '8px' }}>Free for the 2026–27 school year — our inaugural year</div>
+              <div style={{ fontSize: '12px', color: MUTED }}>No credit card · No trial clock · Just sign up and start</div>
             </div>
             <div style={{ display: 'flex', gap: '4px', background: SAND, padding: '4px', borderRadius: '10px', marginBottom: '18px' }}>
               <button type="button" onClick={() => setIsSignUp(false)} style={tabStyle(!isSignUp)}>Log in</button>
