@@ -149,7 +149,7 @@ export default function Login() {
             <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '1.5px', color: TEAL_DARK, textAlign: 'center', marginBottom: '8px' }}>FOR TEACHERS</div>
             <div style={{ textAlign: 'center', marginBottom: '14px' }}>
               <div style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 700, fontSize: '34px', color: TEAL }}>FREE 🎉</div>
-              <div style={{ fontSize: '13px', color: TEAL_DARK, fontWeight: 600, marginTop: '2px', marginBottom: '8px' }}>Free to sign up during our inaugural year</div>
+              <div style={{ fontSize: '13px', color: TEAL_DARK, fontWeight: 600, marginTop: '2px', marginBottom: '8px' }}>Free for the 2026–27 school year — our inaugural year</div>
               <div style={{ fontSize: '12px', color: MUTED }}>No credit card · No trial clock · Just sign up and start</div>
             </div>
             <div style={{ display: 'flex', gap: '4px', background: SAND, padding: '4px', borderRadius: '10px', marginBottom: '18px' }}>
